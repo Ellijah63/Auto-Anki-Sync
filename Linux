@@ -5,3 +5,4 @@ cmp
 type  type -a
 command  command -V command -v
 bash -c 'help cd'
+man -P cat ls | col -b | head -n 20 > ls-man-excerpt.txt
