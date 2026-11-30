@@ -8,3 +8,4 @@ bash -c 'help cd'
 man -P cat ls | col -b | head -n 20 > ls-man-excerpt.txt
 grep -E '^passwd|change.*password' password-topics.txt | head
 lsof
+fuser
