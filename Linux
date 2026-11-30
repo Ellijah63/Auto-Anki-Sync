@@ -2,3 +2,4 @@ figlet
 printf  printf '%s\n' *.log
 diff
 cmp
+type
