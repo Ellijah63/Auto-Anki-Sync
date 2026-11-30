@@ -1,2 +1,2 @@
 figlet
-printf
+printf  printf '%s\n' *.log
