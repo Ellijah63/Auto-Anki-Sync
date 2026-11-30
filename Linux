@@ -2,4 +2,5 @@ figlet
 printf  printf '%s\n' *.log
 diff
 cmp
-type
+type  type -a
+command  command -V command -v
