@@ -10,4 +10,6 @@ grep -E '^passwd|change.*password' password-topics.txt | head
 lsof
 fuser
 stat stat -c 'owner=%U group=%G mode=%a' /home/labex/project/secure-report.txt
+cut sudo getent shadow contractor | cut -d: -f2 | cut -c1
+
 
