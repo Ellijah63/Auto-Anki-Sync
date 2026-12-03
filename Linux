@@ -14,3 +14,4 @@ cut sudo getent shadow contractor | cut -d: -f2 | cut -c1
 umask
 sudo  sudo -u jack touch /tmp/shared-dropbox/jack-note.txt
 newgrp developers
+readlink readlink links/symbolic-link.txt
