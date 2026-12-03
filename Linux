@@ -4,7 +4,7 @@ diff -u   -r   -q
 cmp
 type  type -a
 command  command -V command -v
-bash -c 'help cd'
+bash -c 'help cd' (launching child process)
 man -P cat ls | col -b | head -n 20 > ls-man-excerpt.txt
 grep -E '^passwd|change.*password' password-topics.txt | head
 lsof
@@ -17,3 +17,4 @@ newgrp developers
 readlink readlink links/symbolic-link.txt
 dirname cd "$(dirname "$(find ~/project/file-search/ -type f -iname "*.conf" -print -quit)")"
 '' vs "" printf 'double: %s\n' "$course_name" printf 'single: %s\n' '$course_name'
+export  export -p | grep course_name (check child process access to variable)
