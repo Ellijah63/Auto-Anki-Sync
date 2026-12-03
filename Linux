@@ -1,6 +1,6 @@
 figlet
 printf  printf '%s\n' *.log
-diff
+diff -u   -r   -q
 cmp
 type  type -a
 command  command -V command -v
