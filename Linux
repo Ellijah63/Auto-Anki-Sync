@@ -16,3 +16,4 @@ sudo  sudo -u jack touch /tmp/shared-dropbox/jack-note.txt
 newgrp developers
 readlink readlink links/symbolic-link.txt
 dirname cd "$(dirname "$(find ~/project/file-search/ -type f -iname "*.conf" -print -quit)")"
+'' vs "" printf 'double: %s\n' "$course_name" printf 'single: %s\n' '$course_name'
