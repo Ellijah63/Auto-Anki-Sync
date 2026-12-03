@@ -21,3 +21,4 @@ export  export -p | grep course_name (check child process access to variable)
 unset VARIABLE_NAME
 printenv HOME USER SHELL PWD TERM
 shopt -q login_shell && echo "login shell" || echo "not a login shell"
+source "$HOME/.zshrc"
