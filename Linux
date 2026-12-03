@@ -1,5 +1,5 @@
 figlet
-printf  printf '%s\n' *.log   printf 'local=%s\n' "${local_message:-<missing>}"   printf '%s\n' "$PATH" | tr ':' '\n'
+printf  printf '%s\n' *.log   printf 'local=%s\n' "${local_message:-<missing>}"   printf '%s\n' "$PATH" | tr ':' '\n'   printf 'HOME=%s\nUSER=%s\n' "$HOME" "$USER" > standard-environment.txt
 diff -u   -r   -q
 cmp
 type  type -a
