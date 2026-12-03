@@ -1,5 +1,5 @@
 figlet
-printf  printf '%s\n' *.log   printf 'local=%s\n' "${local_message:-<missing>}"
+printf  printf '%s\n' *.log   printf 'local=%s\n' "${local_message:-<missing>}"   printf '%s\n' "$PATH" | tr ':' '\n'
 diff -u   -r   -q
 cmp
 type  type -a
