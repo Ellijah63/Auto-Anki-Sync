@@ -25,3 +25,4 @@ source "$HOME/.zshrc"
 zsh -ic 'printf "PROJECT_DIR=%s\n" "$PROJECT_DIR"; command -v course-status' > /home/labex/project/environment-lab/future-shell.txt
 cat $(find . -name app.conf -o -name README.txt -o -name sample.csv)
 find source -type f -printf '%P\n' | sort
+find /path/to/search -type f -name "*.log" -execdir tar -rf /tmp/archive.tar {} +
