@@ -26,3 +26,5 @@ zsh -ic 'printf "PROJECT_DIR=%s\n" "$PROJECT_DIR"; command -v course-status' > /
 cat $(find . -name app.conf -o -name README.txt -o -name sample.csv)
 find source -type f -printf '%P\n' | sort
 find /path/to/search -type f -name "*.log" -execdir tar -rf /tmp/archive.tar {} +
+systemctl list-units (in-mem)
+systemctl list-unit-files (on disk)
