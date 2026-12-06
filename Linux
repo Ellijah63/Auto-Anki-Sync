@@ -29,3 +29,5 @@ find source -type f -printf '%P\n' | sort
 find /path/to/search -type f -name "*.log" -execdir tar -rf /tmp/archive.tar {} +
 systemctl list-units (in-mem)
 systemctl list-unit-files (on disk)
+zip -r project.zip source
+unzip -l project.zip
