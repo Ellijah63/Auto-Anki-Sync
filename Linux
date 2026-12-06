@@ -17,6 +17,7 @@ newgrp developers
 readlink readlink links/symbolic-link.txt
 dirname cd "$(dirname "$(find ~/project/file-search/ -type f -iname "*.conf" -print -quit)")"
 '' vs "" printf 'double: %s\n' "$course_name" printf 'single: %s\n' '$course_name'
+mkdir -p source/{config,notes,data}
 export  export -p | grep course_name (check child process access to variable)
 unset VARIABLE_NAME
 printenv HOME USER SHELL PWD TERM
