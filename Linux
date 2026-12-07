@@ -7,7 +7,9 @@ command  command -V command -v
 bash -c 'help cd' (launching child process)
 man -P cat ls | col -b | head -n 20 > ls-man-excerpt.txt
 grep -E '^passwd|change.*password' password-topics.txt | head
-lsof
+lsof (sudo)
+netstat -tulnp (sudo)
+ss -tulnp (sudo)
 fuser
 stat stat -c 'owner=%U group=%G mode=%a' /home/labex/project/secure-report.txt      stat -c "%a %n" private-dir
 cut sudo getent shadow contractor | cut -d: -f2 | cut -c1
