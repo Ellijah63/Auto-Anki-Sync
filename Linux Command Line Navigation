@@ -1,0 +1,45 @@
+. Ctrl+A: Jump to the beginning of the command line.
+
+o Type the command above, then press Ctrl+A. Your cursor
+will move to the beginning of the line.
+
+. Ctrl+E: Jump to the end of the command line.
+
+o After pressing Ctrl+A, press Ctrl+E . Your cursor will
+move back to the end of the line.
+
+. Ctrl+U: Clear from the cursor to the beginning of the command
+line.
+
+o Type the command again. Place your cursor somewhere in
+the middle of the line (e.g., after "very"). Press Ctrl+U. The
+text from the cursor to the beginning will be deleted.
+
+. Ctrl+K: Clear from the cursor to the end of the command line.
+
+o Type the command again. Place your cursor somewhere in
+the middle of the line (e.g., after "very"). Press Ctrl+K. The
+text from the cursor to the end will be deleted.
+
+. Ctrl+LeftArrow (or Alt+B): Jump to the beginning of the
+previous word on the command line.
+
+o Type the command again. Place your cursor at the end of
+the line. Press Ctrl+LeftArrow repeatedly to move word
+by word to the left.
+
+. Ctrl+RightArrow (or Alt+F): Jump to the end of the next word
+on the command line.
+
+o Place your cursor at the beginning of the line. Press
+Ctrl+RightArrow repeatedly to move word by word to the
+right.
+
+. Ctrl+R: Search the history list of commands for a pattern.
+
+o Press Ctrl+R. A (reverse-i-search) prompt will appear.
+Start typing a part of a command you previously executed,
+e.g., date. The terminal will show the most recent
+command from your history that matches. Keep pressing
+Ctrl+R to cycle through older matches. Press Enter to
+execute the found command, or Left/Right arrow to edit it.
