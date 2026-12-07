@@ -34,3 +34,4 @@ systemctl list-unit-files (on disk)
 zip -r project.zip source
 unzip -l project.zip     unzip -q project.zip -d zip-restore
 systemd-detect-virt
+sudo grub2-editenv /boot/grub2/grubenv create
