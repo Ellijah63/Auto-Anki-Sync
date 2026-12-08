@@ -1,0 +1,5 @@
+sestatus
+getenforce
+sudo ausearch -m AVC,USER_AVC -ts recent
+sudo less /var/log/audit/audit.log
+sudo grep "avc:.*denied" /var/log/audit/audit.log
