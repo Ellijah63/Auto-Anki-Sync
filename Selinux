@@ -31,3 +31,8 @@ sudo semodule -i mynginx.pp (apply fix)
 Reading the audit.log to find AVC denial messages.
 Using audit2allow -w to get a human-readable explanation of the error.
 Using audit2allow -M to generate a custom policy module to fix the issue.
+Diagnostic Commands:
+  sudo sealert -a /var/log/audit/audit.log
+  sudo ausearch -m AVC,USER_AVC -ts recent
+  sudo grep "avc:.*denied" /var/log/audit/audit.log
+  sudo cat /var/log/audit/audit.log | audit2allow -w
