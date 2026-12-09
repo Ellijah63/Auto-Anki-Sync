@@ -26,3 +26,8 @@ setroubleshoot-server (selinux audit tools) sudo dnf install -y setroubleshoot-s
 sealert
 ausearch sudo ausearch -m AVC,USER_AVC -ts recent
 sudo cat /var/log/audit/audit.log | audit2allow -w
+sudo cat /var/log/audit/audit.log | audit2allow -a -M mynginx (outputs .te (rule textfile) and .pp (compiled package))
+sudo semodule -i mynginx.pp (apply fix)
+Reading the audit.log to find AVC denial messages.
+Using audit2allow -w to get a human-readable explanation of the error.
+Using audit2allow -M to generate a custom policy module to fix the issue.
