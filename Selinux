@@ -25,3 +25,4 @@ setsebool: Used to flip the switches. sudo setsebool -P httpd_can_network_connec
 setroubleshoot-server (selinux audit tools) sudo dnf install -y setroubleshoot-server      audit2allow --version (installed tool)
 sealert
 ausearch sudo ausearch -m AVC,USER_AVC -ts recent
+sudo cat /var/log/audit/audit.log | audit2allow -w
