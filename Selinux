@@ -36,3 +36,7 @@ Diagnostic Commands:
   sudo ausearch -m AVC,USER_AVC -ts recent
   sudo grep "avc:.*denied" /var/log/audit/audit.log
   sudo cat /var/log/audit/audit.log | audit2allow -w
+Fix action:
+  sudo sealert -a /var/log/audit/audit.log (follow commands)
+  sudo cat /var/log/audit/audit.log | audit2allow -w
+  sudo cat /var/log/audit/audit.log | audit2allow -a -M mynginx (outputs .te (rule textfile) and .pp (compiled package))
