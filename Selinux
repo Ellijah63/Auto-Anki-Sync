@@ -9,6 +9,7 @@ grubby --update-kernel ALL --remove-args selinux=0
 sudo sed -i 's/SELINUX=enforcing/SELINUX=permissive/' /etc/selinux/config
 sudo chcon -t httpd_sys_content_t /path/to/file
 sudo semanage fcontext -a -t httpd_sys_content_t '/path/to/file'      sudo semanage fcontext -a -t httpd_sys_content_t '/srv/rhcsa-selinux(/.*)?'
+sudo semanage fcontext -l | grep '/srv/rhcsa-selinux'  (search for rule)
 sudo restorecon -v /path/to/file
 matchpathcon   matchpathcon -V
 getenforce — shows whether SELinux is Enforcing, Permissive, or Disabled.
