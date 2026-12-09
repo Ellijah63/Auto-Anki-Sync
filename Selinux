@@ -10,3 +10,4 @@ sudo sed -i 's/SELINUX=enforcing/SELINUX=permissive/' /etc/selinux/config
 sudo chcon -t httpd_sys_content_t /path/to/file
 sudo semanage fcontext -a -t httpd_sys_content_t '/path/to/file'
 sudo restorecon -v /path/to/file
+matchpathcon
