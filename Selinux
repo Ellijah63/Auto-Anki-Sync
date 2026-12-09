@@ -11,3 +11,12 @@ sudo chcon -t httpd_sys_content_t /path/to/file
 sudo semanage fcontext -a -t httpd_sys_content_t '/path/to/file'
 sudo restorecon -v /path/to/file
 matchpathcon   matchpathcon -V
+getenforce — shows whether SELinux is Enforcing, Permissive, or Disabled.
+sestatus — displays the SELinux status and policy details.
+setenforce 0 / setenforce 1 — temporarily switches between Permissive and Enforcing mode; it does not persist after reboot.
+ls -Z <path> — displays the SELinux context of files.
+ps -eZ — displays the SELinux contexts of running processes.
+matchpathcon <path> — shows the context expected for a path according to policy. matchpathcon -V <path> checks whether the current context matches.
+chcon <context> <path> — changes a file context manually. This may be overwritten by a later restorecon, so use it carefully.
+semanage fcontext — defines persistent file-context rules; follow rule changes with restorecon to apply them.
+ausearch -m AVC — searches audit logs for SELinux access denials.
