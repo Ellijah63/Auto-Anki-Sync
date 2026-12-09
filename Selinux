@@ -22,3 +22,4 @@ semanage fcontext — defines persistent file-context rules; follow rule changes
 ausearch -m AVC — searches audit logs for SELinux access denials.
 getsebool: Used to see the status of these switches (on or off). getsebool -a getsebool [context]
 setsebool: Used to flip the switches. sudo setsebool -P httpd_can_network_connect on
+setroubleshoot-server (selinux audit tools) sudo dnf install -y setroubleshoot-server      audit2allow --version (installed tool)
