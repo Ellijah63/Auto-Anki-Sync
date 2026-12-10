@@ -41,3 +41,4 @@ Fix action:
   sudo sealert -a /var/log/audit/audit.log (follow commands)
   sudo cat /var/log/audit/audit.log | audit2allow -w
   sudo cat /var/log/audit/audit.log | audit2allow -a -M mynginx (outputs .te (rule textfile) and .pp (compiled package))
+sudo semanage port -l | grep -E '18080|18081' || true
