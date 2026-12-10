@@ -1,1 +1,9 @@
-
+*** Firewalld:
+sudo apt-get update
+sudo systemctl mask firewalld     Masking prevents package installation from automatically starting firewalld.
+sudo apt-get install firewalld -y
+sudo firewall-offline-cmd --set-default-zone=trusted
+sudo firewall-offline-cmd --zone=trusted --add-interface=eth0
+sudo systemctl unmask firewalld
+sudo systemctl start firewalld
+sudo firewall-cmd --reload
