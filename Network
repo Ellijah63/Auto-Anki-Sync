@@ -14,6 +14,13 @@ sudo firewall-cmd --list-all
 sudo firewall-cmd --zone=public --list-all
 sudo firewall-cmd --permanent --zone=work --change-interface=dummy0
 sudo firewall-cmd --reload
+sudo firewall-cmd --list-services
+sudo firewall-cmd --add-service=http
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --list-ports
+sudo firewall-cmd --permanent --list-ports
+
+
 *** ip link:
 sudo ip link add dummy0 type dummy
 sudo ip link set dummy0 up
