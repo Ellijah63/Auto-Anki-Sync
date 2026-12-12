@@ -18,6 +18,7 @@ sudo firewall-cmd --list-services
 sudo firewall-cmd --add-service=http
 sudo firewall-cmd --permanent --add-port=8080/tcp
 sudo firewall-cmd --list-ports
+
 RICH RULES
 sudo firewall-cmd --permanent --list-ports
 sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.100" reject'
@@ -26,12 +27,30 @@ sudo firewall-cmd --permanent --remove-service=ssh
 sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.0.0/24" service name="ssh" accept'
 sudo firewall-cmd --list-rich-rules > ~/project/rules_list.txt
 
+PORT FORWARDING (NAT) (MASQUERADING)
+sudo firewall-cmd --get-active-zones
+sudo firewall-cmd --zone=trusted --add-masquerade
+sudo firewall-cmd --zone=trusted --query-masquerade
+sudo firewall-cmd --zone=trusted --add-forward-port=port=80:proto=tcp:toport=8080
+sudo firewall-cmd --zone=trusted --list-forward-ports
+sudo firewall-cmd --zone=trusted --remove-forward-port=port=80:proto=tcp:toport=8080
+
+Note on Testing: In many Linux environments (including this lab), you might see a Connection refused error. This is a known limitation called NAT Loopback. The kernel often prevents a machine from connecting to its own external IP for NAT rules.
+That limitation is worth remembering because it separates configuration correctness from local test behavior. Sometimes the rule is valid even when self-testing from the same machine is misleading.
+
 *** ip link:
 sudo ip link add dummy0 type dummy
 sudo ip link set dummy0 up
 
 
 
+*** nmcli:
+
+
+
+hostname -I
+MY_IP=$(hostname -I | awk '{print $1}')
+curl http://$(hostname -I | awk '{print $1}'):80
 
 import rules_text files script:
 while IFS= read -r rule; do
