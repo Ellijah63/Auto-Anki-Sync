@@ -18,9 +18,30 @@ sudo firewall-cmd --list-services
 sudo firewall-cmd --add-service=http
 sudo firewall-cmd --permanent --add-port=8080/tcp
 sudo firewall-cmd --list-ports
+RICH RULES
 sudo firewall-cmd --permanent --list-ports
-
+sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.100" reject'
+sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="10.0.0.5" log prefix="BLOCKED_IP: " level="info" reject'
+sudo firewall-cmd --permanent --remove-service=ssh
+sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.0.0/24" service name="ssh" accept'
+sudo firewall-cmd --list-rich-rules > ~/project/rules_list.txt
 
 *** ip link:
 sudo ip link add dummy0 type dummy
 sudo ip link set dummy0 up
+
+
+
+
+import rules_text files script:
+while IFS= read -r rule; do
+  [ -z "$rule" ] || sudo firewall-cmd --permanent --add-rich-rule="$rule"
+done < ~/project/rules_list.txt
+
+while ...; do ...; done creates a loop.
+IFS= prevents leading or trailing whitespace from being removed while reading a line.
+read -r rule reads one line into the variable rule. The -r keeps backslashes literal.
+[ -z "$rule" ] checks whether the line is empty. || means “otherwise,” so the add command runs only for non-empty lines.
+--add-rich-rule="$rule" passes that line as the rule to add. The quotes keep the whole rule together as one argument.
+--permanent saves it for future firewall reloads.
+< ~/project/rules_list.txt feeds the file into the loop as its input.
