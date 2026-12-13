@@ -74,7 +74,8 @@ sudo firewall-cmd --query-panic
 sudo ip link add dummy0 type dummy
 sudo ip link set dummy0 up
 
-
+*** ip route:
+ip route get 8.8.8.8
 
 *** nmcli:
 
