@@ -38,6 +38,38 @@ sudo firewall-cmd --zone=trusted --remove-forward-port=port=80:proto=tcp:toport=
 Note on Testing: In many Linux environments (including this lab), you might see a Connection refused error. This is a known limitation called NAT Loopback. The kernel often prevents a machine from connecting to its own external IP for NAT rules.
 That limitation is worth remembering because it separates configuration correctness from local test behavior. Sometimes the rule is valid even when self-testing from the same machine is misleading.
 
+PANIC MODE
+Dead Man's Switch" script: 
+#!/bin/bash
+LOGFILE="panic_test.log"
+
+echo "--- PHASE 1: Normal State ---" > $LOGFILE
+ping -c 2 8.8.8.8 >> $LOGFILE 2>&1
+
+echo "" >> $LOGFILE
+echo "--- PHASE 2: Enabling PANIC MODE ---" >> $LOGFILE
+firewall-cmd --panic-on
+echo "Panic Mode is ON." >> $LOGFILE
+
+echo "Attempting to ping 8.8.8.8 (Should fail)..." >> $LOGFILE
+# -W 2 means wait max 2 seconds for response
+ping -c 2 -W 2 8.8.8.8 >> $LOGFILE 2>&1
+
+echo "" >> $LOGFILE
+echo "--- PHASE 3: Disabling PANIC MODE ---" >> $LOGFILE
+firewall-cmd --panic-off
+echo "Panic Mode is OFF." >> $LOGFILE
+
+echo "Checking connectivity restored..." >> $LOGFILE
+ping -c 2 8.8.8.8 >> $LOGFILE 2>&1
+EOF
+
+sudo nohup ./safe_panic_test.sh &      (This allows the script to keep running in the background even if your terminal session dies. This is a good example of separating process lifetime from terminal lifetime.)
+
+firewall-cmd --panic-on
+firewall-cmd --panic-off
+sudo firewall-cmd --query-panic
+
 *** ip link:
 sudo ip link add dummy0 type dummy
 sudo ip link set dummy0 up
