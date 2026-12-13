@@ -18,6 +18,11 @@ sudo firewall-cmd --list-services
 sudo firewall-cmd --add-service=http
 sudo firewall-cmd --permanent --add-port=8080/tcp
 sudo firewall-cmd --list-ports
+sudo firewall-cmd --query-port=3002/tcp  broad opening (rich rule addition should say no)
+sudo firewall-cmd --permanent --query-port=8088/tcp || echo "port 8088 is not permanent yet"
+sudo firewall-cmd --permanent --remove-port=8088/tcp
+sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.0.2.0/24" port port="8088" protocol="tcp" accept'
+sudo firewall-cmd --query-service=ssh
 
 RICH RULES
 sudo firewall-cmd --permanent --list-ports
