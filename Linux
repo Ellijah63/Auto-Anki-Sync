@@ -37,3 +37,4 @@ systemd-detect-virt
 pwd -P
 sudo grub2-editenv /boot/grub2/grubenv create
 wc -l -c -w
+systemctl is-active rhcsa-fw-web.service
