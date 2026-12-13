@@ -78,6 +78,45 @@ sudo ip link set dummy0 up
 ip route get 8.8.8.8
 
 *** nmcli:
+nmcli device or nmcli device status
+WIFI
+nmcli device wifi list
+nmcli device wifi connect "YourNetworkName" password "YourPassword"
+nmcli connection show --active
+nmcli device show
+nmcli radio wifi
+nmcli device status
+nmcli radio wifi on (disabled)
+sudo nmcli device set wlan0 managed yes  (unmanaged)
+sudo ip link set wlan0 up (unavailable)
+CONNECTION PRO
+sudo nmcli connection add type wifi con-name MyLabConnection ifname wlan0 ssid MyLabWiFi
+sudo nmcli connection up MyLabConnection
+sudo nmcli connection delete MyLabConnection
+sudo nmcli connection down MyLabConnection
+nmcli connection show
+nmcli connection show --active
+TOOLS
+speedtest-cli
+IPv4 CONFIG
+sudo nmcli con add type dummy con-name dummy0-static ifname dummy0 ip4 192.168.100.10/24 gw4 192.168.100.1 autoconnect yes
+sudo nmcli connection add type [TYPE] con-name [NAME] ifname [INTERFACE] autoconnect [yes/no] ip4 [ADDRESS/CIDR] gw4 [GATEWAY]
+sudo nmcli connection up [CONNECTION_NAME]
+PARAMETERS for CONNECTION CONFIG
+type: Specify the connection type (for dummy interfaces, use dummy)
+con-name: The name of the connection profile
+ifname: The interface name
+autoconnect: Set to yes for automatic activation on boot
+ip4: IPv4 address with CIDR notation
+gw4: IPv4 gateway address
+IPv4 CONFIG
+sudo nmcli connection modify [CONNECTION_NAME] ipv6.method manual ipv6.addresses [ADDRESS/PREFIX] ipv6.gateway [GATEWAY]
+Use ipv6.method manual to enable manual IPv6 configuration
+Use ipv6.addresses to set the IPv6 address
+Use ipv6.gateway to set the IPv6 gateway
+sudo nmcli connection up [CONNECTION_NAME] (Reactivate for changes to take effect)
+
+
 
 
 
