@@ -17,3 +17,15 @@ Appending Combined Streams
 Just like with stdout, you can append combined stdout and stderr to a file using >> file 2>&1 or &>> file.
 Basic Pipelines
 ls | wc -l
+Filtering Output with grep
+ps aux | grep bash | grep -v grep
+Using sort and uniq
+cat fruits.txt | sort | uniq
+The tee Command
+ls -l | tee ls_output.txt
+tee -a to append the output to a file.
+Edit Text Files with Vim Basics:
+Normal Mode (Command Mode): This is the default mode when you open Vim. In this mode, keystrokes are interpreted as commands (e.g., moving the cursor, deleting text, copying text).
+Insert Mode: In this mode, anything you type is inserted into the file. You enter Insert Mode from Normal Mode by pressing i (insert at cursor), a (append after cursor), o (open new line below), etc. To return to Normal Mode, press Esc.
+Visual Mode: This mode allows you to select blocks of text for operations like copying, cutting, or deleting. You enter Visual Mode from Normal Mode by pressing v (character-wise), Shift+V (line-wise), or Ctrl+V (block-wise). Press Esc to return to Normal Mode.
+Command-Line Mode (Ex Mode): This mode is used for executing commands that typically start with a colon (:), such as saving (:w), quitting (:q), or searching (/). You enter this mode from Normal Mode by pressing :.
