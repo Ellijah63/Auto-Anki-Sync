@@ -48,3 +48,17 @@ echo "The message is: ${MY_MESSAGE}."
 Listing All Set Variables: You can use the set command to list all currently set shell variables and functions. This output can be very long, so it's often piped to less.
 set | less
 unset MY_MESSAGE
+Environment Variables:
+Environment variables are a special type of shell variable that are inherited by child processes. This means that any program or script launched from your current shell will have access to these variables. They are typically used to configure the environment for applications.
+Setting an Environment Variable: Use the export command to make a variable an environment variable.
+Listing Environment Variables: Use the env command to list only the environment variables.
+env | grep EDITOR
+Unexporting a Variable: You can unexport a variable without unsetting it using export -n. This makes it a local variable again.
+export -n EDITOR
+Shell Aliases
+Aliases are shortcuts for commands. They allow you to define a new command that expands to a longer command or a sequence of commands. This is very useful for frequently used commands with many options.
+alias ll='ls -l'
+alias Listing Aliases
+Creating a More Complex Alias: You can also create aliases for commands with arguments or multiple commands.
+alias myip='ip a | grep "inet " | grep -v "127.0.0.1" | awk "{print \$2}" | cut -d/ -f1'
+unalias ll
