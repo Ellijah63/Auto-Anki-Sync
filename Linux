@@ -38,3 +38,7 @@ pwd -P
 sudo grub2-editenv /boot/grub2/grubenv create
 wc -l -c -w
 systemctl is-active rhcsa-fw-web.service
+ACTIVATE BASH-COMPLETION
+sudo dnf install bash-completion
+source /etc/profile.d/bash_completion.sh
+exec bash -l
