@@ -47,3 +47,4 @@ Variable Expansion with Braces: Sometimes, you need to clearly delimit the varia
 echo "The message is: ${MY_MESSAGE}."
 Listing All Set Variables: You can use the set command to list all currently set shell variables and functions. This output can be very long, so it's often piped to less.
 set | less
+unset MY_MESSAGE
