@@ -50,3 +50,27 @@ sudo usermod -aG developers,qa_team userB
 sudo usermod -g developers userA (change primary user groups) Note: When you change a user's primary group, they are removed from their old primary group's membership list in /etc/group if that group was also a secondary group. In this case, userA's original primary group (userA) is no longer listed as a secondary group.
 sudo groupdel developers (delete groups)
 
+Configure User Password Policies:
+Password policies are crucial for enhancing security by enforcing rules on password complexity, expiration, and account locking. You will explore the /etc/shadow file and the chage command.
+policyuser:$6$randomsalt$encryptedhash:19780:0:99999:7:::
+Let's break down each field, separated by a colon:
+policyuser: Name of the user account.
+$6$randomsalt$encryptedhash: The encrypted password of the user.
+$6: The hashing algorithm in use for this password (SHA-512, the RHEL 9 default).
+randomsalt: The salt used to encrypt the password; originally chosen at random.
+encryptedhash: The encrypted hash of the user's password.
+19780: The days from the epoch (1970-01-01 UTC) when the password was last changed. This number will vary based on the current date.
+0: The minimum days since the last password change before the user can change it again.
+99999: The maximum days without a password change before the password expires. An empty field means the password never expires.
+7: The number of days ahead to warn the user that their password will expire.
+(empty): The number of days without activity, starting with the day the password expired, before the account is automatically locked.
+(empty): The day when the account expires in days since the epoch. An empty field means the account never expires.
+The last field is typically empty and reserved for future use.
+sudo chage -m 7 -M 90 -W 14 -I 30 policyuser
+sudo chage -l policyuser
+sudo chage -E $EXPIRY_DATE policyuser
+BEG CMD
+EXPIRY_DATE=$(date -d "+30 days" +%Y-%m-%d)
+echo "Account will expire on: $EXPIRY_DATE"
+sudo chage -E $EXPIRY_DATE policyuser END CMD
+sudo chage -E -1 policyuser (remove expiration date)
