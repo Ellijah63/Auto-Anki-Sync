@@ -1,0 +1,18 @@
+man
+Spacebar or PageDown: Scroll forward (down) one full screen.
+PageUp: Scroll backward (up) one full screen.
+DownArrow: Scroll forward (down) one line.
+UpArrow: Scroll backward (up) one line.
+D: Scroll forward (down) one half-screen.
+U: Scroll backward (up) one half-screen.
+Q: Exit the man page and return to the command shell prompt.
+G: Go to the start of the man page.
+Shift+G: Go to the end of the man page.
+/ search
+N next occurance
+Shift+N previous occurance
+Let's say you want to find commands related to "curl". You can use man -k curl. apropos
+man -K (uppercase K) option searches for the keyword in the full-text content of all man pages. 
+Press Enter (or return) to view the current man page.
+Press Ctrl-D to skip the current man page and move to the next one that contains the keyword.
+Press Ctrl-C to quit the search entirely and return to the command prompt.
