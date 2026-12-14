@@ -32,3 +32,21 @@ The /etc/sudoers file is the main configuration file for the sudo command. It de
 %wheel: The rule applies to members of the wheel group. The % symbol denotes a group.
 ALL=(ALL:ALL): On any host (first ALL), users in the wheel group can run commands as any user (second ALL) and any group (third ALL).
 ALL: Users in the wheel group can run any command.
+Create and Modify Local User Accounts:
+You will use commands like useradd, usermod, userdel, and passwd.
+Change the comment field (full name)
+sudo usermod -c "Test User One" testuser01
+sudo usermod -L testuser01
+sudo usermod -U testuser01
+sudo userdel testuser01
+
+Manage Local Group Accounts:
+sudo groupadd developers
+sudo groupadd -g 2000 testers
+sudo groupmod -n qa_team testers
+sudo groupmod -g 2001 qa_team
+sudo usermod -aG developers userA
+sudo usermod -aG developers,qa_team userB
+sudo usermod -g developers userA (change primary user groups) Note: When you change a user's primary group, they are removed from their old primary group's membership list in /etc/group if that group was also a secondary group. In this case, userA's original primary group (userA) is no longer listed as a secondary group.
+sudo groupdel developers (delete groups)
+
