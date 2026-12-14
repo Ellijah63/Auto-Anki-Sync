@@ -29,3 +29,19 @@ Normal Mode (Command Mode): This is the default mode when you open Vim. In this 
 Insert Mode: In this mode, anything you type is inserted into the file. You enter Insert Mode from Normal Mode by pressing i (insert at cursor), a (append after cursor), o (open new line below), etc. To return to Normal Mode, press Esc.
 Visual Mode: This mode allows you to select blocks of text for operations like copying, cutting, or deleting. You enter Visual Mode from Normal Mode by pressing v (character-wise), Shift+V (line-wise), or Ctrl+V (block-wise). Press Esc to return to Normal Mode.
 Command-Line Mode (Ex Mode): This mode is used for executing commands that typically start with a colon (:), such as saving (:w), quitting (:q), or searching (/). You enter this mode from Normal Mode by pressing :.
+In Normal Mode, move your cursor to the beginning of the second line (using j or arrow keys).
+Press Shift+V to enter Visual Line Mode. The entire second line will be highlighted.
+Press y to "yank" (copy) the selected line.
+Move your cursor to the end of the third line (using j or arrow keys).
+Press p to "put" (paste) the yanked line below the current line.
+The second line will now appear again as the fourth line.
+Now, let's delete a line. Move your cursor to the fourth line (the one you just pasted).
+Press dd (double d) to delete the entire line.
+To undo your last change, press u. The deleted line will reappear.
+Shell Variables:
+Setting a Local Variable: Let's create a simple variable named MY_MESSAGE.
+MY_MESSAGE="Hello, LabEx!"
+Accessing a Variable: To access the value of a variable, you prepend its name with a $ sign.
+echo $MY_MESSAGE
+Variable Expansion with Braces: Sometimes, you need to clearly delimit the variable name, especially when it's followed by other characters. Use curly braces {} for this.
+echo "The message is: ${MY_MESSAGE}."
