@@ -1,0 +1,19 @@
+0: Standard Input (stdin) - Typically from the keyboard.
+1: Standard Output (stdout) - Typically to the terminal screen.
+2: Standard Error (stderr) - Typically to the terminal screen for error messages.
+The > operator redirects the standard output of a command to a specified file. If the file does not exist, it will be created. If the file already exists, its contents will be overwritten.
+The >> operator redirects the standard output of a command to a specified file, appending the new content to the end of the file. If the file does not exist, it will be created.
+2> redirect errors
+Often, you might want to run a command that produces noisy error messages that you don't care about. In such cases, you can redirect stderr to /dev/null. /dev/null is a special device file that discards all data written to it.
+ls non_existent_directory 2> /dev/null
+Combining Standard Output and Standard Error:
+Method 1: > file 2>&1
+This method redirects stdout to a file, and then redirects stderr to the same location as stdout. The order 2>&1 is important: it means "redirect file descriptor 2 (stderr) to the same place as file descriptor 1 (stdout)".
+find ~/project /root -name "current_datetime.txt" > combined_output.log 2>&1
+Method 2: &> file (Bash specific)
+Bash provides a shorthand for combining stdout and stderr to a file: &>. This is equivalent to > file 2>&1.
+find ~/project /root -name "file_list.txt" &> combined_output_shorthand.log
+Appending Combined Streams
+Just like with stdout, you can append combined stdout and stderr to a file using >> file 2>&1 or &>> file.
+Basic Pipelines
+ls | wc -l
