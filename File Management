@@ -45,3 +45,5 @@ Accessing a Variable: To access the value of a variable, you prepend its name wi
 echo $MY_MESSAGE
 Variable Expansion with Braces: Sometimes, you need to clearly delimit the variable name, especially when it's followed by other characters. Use curly braces {} for this.
 echo "The message is: ${MY_MESSAGE}."
+Listing All Set Variables: You can use the set command to list all currently set shell variables and functions. This output can be very long, so it's often piped to less.
+set | less
