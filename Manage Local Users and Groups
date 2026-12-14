@@ -1,0 +1,34 @@
+Use the id command to show information about the currently logged-in user. This command displays the user ID (UID), primary group ID (GID), and all groups the user belongs to.
+id root
+ps -au
+Use the ps -au command to view processes. The a option shows all processes with a terminal, and the u option displays the user that is associated with a process. In the following output, the first column shows the username.
+cat /etc/passwd
+labex:x:1000:1000:LabEx User:/home/labex:/bin/bash
+labex: The username for this user.
+x: The user's encrypted password was historically stored here; this is now a placeholder, as passwords are stored in /etc/shadow for security.
+1000: The UID number for this user account.
+1000: The GID number for this user account's primary group.
+LabEx User: A brief comment, description, or the real name for this user.
+/home/labex: The user's home directory, and the initial working directory when the login shell starts.
+/bin/bash: The default shell program for this user that runs at login.
+Each line in the /etc/group file contains information about one group. Each group entry is divided into four colon-separated fields. Use cat to view its contents.
+cat /etc/group
+labex:x:1000:
+labex: Name for this group.
+x: Obsolete group password field; this is now a placeholder.
+1000: The GID number for this group.
+(empty): A list of users that are members of this group as a secondary group. If this field is empty, it means no additional users are explicitly listed as secondary members of this group (though the primary user labex is implicitly a member).
+Primary Groups and Secondary Groups:
+Every user has exactly one primary group. For local users, this group is listed by GID in the /etc/passwd file. The primary group owns files that the user creates. When creating a regular user, a group is often created with the same name as the user, to be the primary group for the user. The user is typically the only member of this User Private Group. This design simplifies file permission management.
+Users might also have secondary groups. Membership in secondary groups is stored in the /etc/group file. Users are granted access to files based on whether any of their groups have access, regardless of whether the groups are primary or secondary. For example, if the labex user has a labex primary group and wheel as a secondary group, then that user can read files that any of those two groups can read.
+Gain Superuser Access:
+The su (substitute user) command allows you to switch to another user account. When used without a username, it defaults to the root user.
+Use the su - command to switch to the root user. The hyphen (-) option ensures that you get a login shell, which means the root user's environment variables and path will be loaded. You will be prompted for the root password, which is redhat.
+su -
+The sudo (superuser do) command allows a permitted user to execute a command as the superuser or another user, as specified by the sudoers file. The labex user is configured to have sudo privileges without requiring a password, which is common in many cloud and lab environments.
+Use the sudo -i command to switch to the root account. This command is generally preferred over su - because it provides a more secure way to run commands with elevated privileges. When you use sudo -i, you are still using your own user account but with root privileges, and commands are logged to your account, making it easier to track what was done.
+The /etc/sudoers file is the main configuration file for the sudo command. It defines which users or groups can run which commands with elevated privileges. To avoid problems if multiple administrators try to edit the file at the same time, you should edit it only with the special visudo command. The visudo editor also validates the file, to ensure no syntax errors.
+%wheel        ALL=(ALL:ALL)       ALL
+%wheel: The rule applies to members of the wheel group. The % symbol denotes a group.
+ALL=(ALL:ALL): On any host (first ALL), users in the wheel group can run commands as any user (second ALL) and any group (third ALL).
+ALL: Users in the wheel group can run any command.
