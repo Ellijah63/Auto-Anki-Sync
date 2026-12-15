@@ -1,1 +1,13 @@
-
+umask	Displays the current shell’s file-creation permission mask.
+File creation base mode	New files start from permission mode 666 before the umask removes permissions.
+Directory creation base mode	New directories start from permission mode 777 before the umask removes permissions.
+mkdir -p /home/labex/project/secure-defaults	Creates /home/labex/project/secure-defaults, including any missing parent directories.
+cd /home/labex/project/secure-defaults	Changes the current working directory to /home/labex/project/secure-defaults.
+( commands )	Runs commands in a subshell, so changes made there do not affect the parent shell.
+umask 027	Sets the umask to 027, removing group write and all permissions for others from newly created files and directories.
+touch private-note.txt with umask 027	Creates an empty file with mode 640 if the file does not already exist.
+mkdir private-dir with umask 027	Creates a directory with mode 750.
+( umask 027; touch private-note.txt; mkdir private-dir )	Sets umask 027 in a subshell, creates the file and directory, and leaves the parent shell’s umask unchanged.
+Mode 640	Expected mode for private-note.txt created with umask 027.
+Mode 750	Expected mode for private-dir created with umask 027.
+stat -c '%a %U:%G %n' private-note.txt private-dir	Prints each path’s numeric mode (%a), owner and group (%U:%G), and name (%n).
