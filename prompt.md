@@ -8,5 +8,5 @@ Option 3: Best for Technical / Command-Line Courses (e.g., Linux, Networking, Cl
 ```
 
 ```
-"Turn the following all valuable technical notes into reversible Anki flashcard pairs (Term / Command | Definition / Behavior). Do not write questions. Keep each pair atomic (one concept per card) and phrased symmetrically so I can study them using Anki's 'Basic (and reversed card)' template."
+"Turn the following all valuable technical notes into reversible Anki flashcard pairs (Term / Command | Definition / Behavior). Do not write questions. Keep each pair atomic (one concept per card) and phrased symmetrically so I can study them using Anki's 'Basic (and reversed card)' template. Do not miss any information"
 ```
