@@ -1,13 +1,32 @@
-umask	Displays the current shell’s file-creation permission mask.
-File creation base mode	New files start from permission mode 666 before the umask removes permissions.
-Directory creation base mode	New directories start from permission mode 777 before the umask removes permissions.
-mkdir -p /home/labex/project/secure-defaults	Creates /home/labex/project/secure-defaults, including any missing parent directories.
-cd /home/labex/project/secure-defaults	Changes the current working directory to /home/labex/project/secure-defaults.
-( commands )	Runs commands in a subshell, so changes made there do not affect the parent shell.
-umask 027	Sets the umask to 027, removing group write and all permissions for others from newly created files and directories.
-touch private-note.txt with umask 027	Creates an empty file with mode 640 if the file does not already exist.
-mkdir private-dir with umask 027	Creates a directory with mode 750.
-( umask 027; touch private-note.txt; mkdir private-dir )	Sets umask 027 in a subshell, creates the file and directory, and leaves the parent shell’s umask unchanged.
-Mode 640	Expected mode for private-note.txt created with umask 027.
-Mode 750	Expected mode for private-dir created with umask 027.
-stat -c '%a %U:%G %n' private-note.txt private-dir	Prints each path’s numeric mode (%a), owner and group (%U:%G), and name (%n).
+umask	Controls default permissions for newly created files and directories by removing permissions from their base modes.
+File creation base mode	New files start from mode 666 before the umask removes permissions.
+Directory creation base mode	New directories start from mode 777 before the umask removes permissions.
+umask 027	Sets a mask that removes group write and all permissions for others from new files and directories.
+( umask 027; commands )	Runs commands with umask 027 in a subshell, leaving the parent shell’s umask unchanged.
+File created with umask 027	Has mode 640 when created from the file base mode 666.
+Directory created with umask 027	Has mode 750 when created from the directory base mode 777.
+stat -c '%a %U:%G %n' PATH	Displays a path’s numeric mode, owner and group, and name.
+sudo mkdir -p /srv/rhcsa-secure/drop	Creates /srv/rhcsa-secure/drop, including missing parent directories, with elevated privileges.
+sudo chown root:labex /srv/rhcsa-secure/drop	Sets /srv/rhcsa-secure/drop owner to root and group to labex.
+sudo chmod 2770 /srv/rhcsa-secure/drop	Sets the directory’s mode to 2770.
+Leading 2 in mode 2770	Enables the setgid bit on the directory.
+Mode 770 in 2770	Gives the owner and group read, write, and execute access; gives others no access.
+Setgid bit on a directory	Makes new files and subdirectories inherit the directory’s group.
+/srv/rhcsa-secure/drop expected ownership	root:labex.
+/srv/rhcsa-secure/drop expected mode	2770.
+stat -c '%A %a %U:%G %n' /srv/rhcsa-secure/drop	Displays the directory’s symbolic mode, numeric mode, owner and group, and name.
+echo "shared secure drop" > /srv/rhcsa-secure/drop/labex-note.txt	Writes shared secure drop to labex-note.txt, creating or replacing the file; run as labex to check that the group-writable directory permits file creation.
+New file created in a setgid directory	Inherits the directory’s group; labex-note.txt is expected to have group labex.
+stat -c '%a %U:%G %n' /srv/rhcsa-secure/drop/labex-note.txt	Displays the file’s numeric mode, owner and group, and name.
+sudo	Runs a command with elevated privileges.
+chown	Changes a file or directory’s owner and/or group.
+chmod	Changes a file or directory’s permission mode.
+stat -c	Displays selected file or directory metadata in a chosen format.
+sudo chwon ...	Fails because chwon is misspelled; the correct command is chown.
+sudo 2770 PATH	Fails because 2770 is a mode, not a command; use sudo chmod 2770 PATH.
+Lab summary: default permissions	umask was used to control default creation permissions.
+Lab summary: shared directory	A setgid shared directory was configured.
+Lab summary: service files	Root-owned service files were installed.
+Lab summary: service environment file	A service environment file was protected.
+Lab summary: systemd service	A systemd service was started.
+Lab summary: permission audit	The final permission state was audited.
