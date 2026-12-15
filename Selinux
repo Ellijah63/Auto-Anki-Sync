@@ -71,3 +71,19 @@ SELINUX=permissive 	Configuration setting for Permissive mode at startup.
 SELINUX=disabled 	Configuration setting to disable SELinux at startup.
 Permissive mode for troubleshooting 	Lets you observe and log policy violations without blocking the tested actions.
 Runtime mode versus persistent mode 	Runtime mode applies to the running system; persistent mode is configured for startup.
+
+SELinux context structure 	Four colon-separated fields: user:role:type:level.
+SELinux context example 	system_u:object_r:httpd_sys_content_t:s0 is an example of a complete SELinux context.
+SELinux context user field 	The first field; in system_u:object_r:httpd_sys_content_t:s0, it is system_u.
+SELinux context role field 	The second field; in system_u:object_r:httpd_sys_content_t:s0, it is object_r.
+SELinux context type field 	The third field; in system_u:object_r:httpd_sys_content_t:s0, it is httpd_sys_content_t.
+SELinux context level field 	The fourth field; in system_u:object_r:httpd_sys_content_t:s0, it is s0.
+SELinux type field 	Usually the most important context field for file permissions; it identifies the kind of data and is central to SELinux policy.
+httpd_sys_content_t 	A type indicating content that the web server (Apache/httpd) is allowed to read.
+SELinux type mismatch 	A common kind of SELinux problem in which a service’s type and a file’s type do not match, so policy does not allow their interaction.
+/var/www/html 	A directory typically used for web server content.
+ls -Zd /var/www/html 	Displays the SELinux context of /var/www/html itself.
+ls -d 	Lists a directory itself rather than listing its contents.
+ls -Z 	Displays SELinux security context information.
+var_t 	An example type label that may appear in the context of /var/www/html.
+httpd_sys_content_t on /var/www/html 	An example type label that may appear in the directory’s context.
