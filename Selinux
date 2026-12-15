@@ -46,3 +46,28 @@ sudo semanage port -a -t http_port_t -p tcp 18080-18090
 sudo semanage boolean -l
 getsebool -a
 sudo semanage fcontext -a -t httpd_sys_content_t '/custom(/.*)?'
+
+
+
+
+
+
+SELinux 	Security-Enhanced Linux; a Linux security system that enforces access-control policies.
+SELinux mode 	The state that determines whether SELinux policy is enforced, recorded without enforcement, or inactive.
+Enforcing mode 	SELinux policy is enforced; actions that violate policy are blocked and typically logged.
+Permissive mode 	SELinux policy violations are logged but not blocked. Useful for troubleshooting.
+Disabled mode 	SELinux is inactive and does not enforce or record policy violations.
+sestatus 	Command that displays detailed SELinux status.
+getenforce 	Command that displays the current SELinux enforcement mode.
+setenforce 0 	Temporarily switches SELinux to Permissive mode.
+setenforce 1 	Temporarily switches SELinux to Enforcing mode.
+Runtime SELinux mode 	The mode currently active on the running system; changes made with setenforce are temporary.
+Persistent SELinux mode 	The mode configured to apply during startup, specified in /etc/selinux/config.
+/etc/selinux/config 	Configuration file for setting SELinux’s persistent mode.
+SELINUX=enforcing 	Configuration value that selects Enforcing mode at startup.
+SELINUX=permissive 	Configuration value that selects Permissive mode at startup.
+SELINUX=disabled 	Configuration value that disables SELinux at startup.
+0 in setenforce 0 	Value that selects Permissive mode.
+1 in setenforce 1 	Value that selects Enforcing mode.
+Permissive mode for troubleshooting 	Allows you to identify and log policy violations without blocking the tested actions.
+Runtime versus persistent setting 	Runtime settings apply immediately; persistent settings are configured in /etc/selinux/config for startup.
