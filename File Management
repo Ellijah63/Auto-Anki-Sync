@@ -62,3 +62,37 @@ alias Listing Aliases
 Creating a More Complex Alias: You can also create aliases for commands with arguments or multiple commands.
 alias myip='ip a | grep "inet " | grep -v "127.0.0.1" | awk "{print \$2}" | cut -d/ -f1'
 unalias ll
+
+### Manage Default File Permissions and Secure Service Files ###
+umask	Displays or sets the bitmask that removes permissions from default file (666) and directory (777) creation modes
+666	Default octal base permission mode for newly created files before umask is applied
+777	Default octal base permission mode for newly created directories before umask is applied
+( umask 027; touch file; mkdir dir )	Executes commands inside a temporary subshell so the 027 umask does not alter the parent shell's umask
+umask 027 resulting file mode	640 (rw-r-----) — owner read/write, group read, no access for others
+umask 027 resulting directory mode	750 (rwxr-x---) — owner full access, group read/traverse, no access for others
+stat -c '%a %U:%G %n' <path>	Displays a path's octal mode (%a), owner user and group (%U:%G), and file name (%n)
+stat -c '%A' <path>	Displays a file or directory's human-readable symbolic permission string (e.g., drwxrws---)
+setgid bit on a directory (octal 2000)	Forces newly created files and subdirectories inside the directory to inherit the directory's group ownership
+chmod 2770 <directory>	Enables setgid (2), grants full permissions to owner and group (770), and denies all access to others
+chown root:labex <path>	Sets the user owner to root and the group owner to labex
+/usr/local/bin/<script>	Standard filesystem directory for locally installed administrator scripts and executables
+chmod 755 <script>	Sets executable permissions: read/write/execute for owner (7), and read/execute for group and others (55)
+restorecon <path>	Restores the default SELinux security context on a file or directory
+/etc/systemd/system/<unit>.service	Directory path for custom or administrator-created systemd service unit files
+chmod 644 <unit>.service	Sets standard systemd unit file permissions: read/write for root (6), read-only for group and others (44)
+[Unit] section (Description=, After=)	Defines a systemd unit's human-readable label and startup ordering dependencies (such as network.target)
+[Service] section (Type=simple)	Configures a systemd service where the process launched by ExecStart= is the main service process
+EnvironmentFile=/path/to/file	Systemd [Service] directive that loads KEY=VALUE environment variables from an external file at runtime
+ExecStart=/path/to/executable	Systemd [Service] directive specifying the full path and arguments of the command to execute when starting
+Restart=on-failure	Systemd [Service] directive that automatically restarts the service if it exits with a non-zero exit code
+[Install] section (WantedBy=multi-user.target)	Configures systemctl enable to hook the service into the standard multi-user boot target
+Separating secrets into an EnvironmentFile	Keeps sensitive values out of world-readable (644) systemd unit files by storing them in a root-only file
+chown -R root:root <directory>	Recursively sets user and group ownership of a directory and all its contents to root
+chmod 700 /etc/<service-dir>	Restricts a configuration directory so only root can read, write, or traverse into it
+chmod 600 /etc/<service-dir>/<file>.env	Restricts an environment secret file so only root can read or modify it
+systemctl daemon-reload	Instructs systemd to rescan unit files on disk after creating or modifying a service configuration
+systemctl enable --now <unit>.service	Configures a systemd unit to start automatically at boot and starts it immediately in one command
+systemctl is-active <unit>.service	Checks and prints whether a systemd service is currently running (active)
+systemctl is-enabled <unit>.service	Checks and prints whether a systemd service is configured to start automatically at boot (enabled)
+/run/<service>.out	Volatile runtime directory path under /run used by active services to write temporary runtime output
+find <paths> -perm -002 -print	Audits target paths for any world-writable files or directories (where the write bit for "others" is set)
