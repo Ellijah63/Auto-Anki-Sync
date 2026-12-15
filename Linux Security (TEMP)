@@ -24,9 +24,3 @@ chmod	Changes a file or directory’s permission mode.
 stat -c	Displays selected file or directory metadata in a chosen format.
 sudo chwon ...	Fails because chwon is misspelled; the correct command is chown.
 sudo 2770 PATH	Fails because 2770 is a mode, not a command; use sudo chmod 2770 PATH.
-Lab summary: default permissions	umask was used to control default creation permissions.
-Lab summary: shared directory	A setgid shared directory was configured.
-Lab summary: service files	Root-owned service files were installed.
-Lab summary: service environment file	A service environment file was protected.
-Lab summary: systemd service	A systemd service was started.
-Lab summary: permission audit	The final permission state was audited.
