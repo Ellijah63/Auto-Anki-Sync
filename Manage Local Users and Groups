@@ -74,3 +74,62 @@ EXPIRY_DATE=$(date -d "+30 days" +%Y-%m-%d)
 echo "Account will expire on: $EXPIRY_DATE"
 sudo chage -E $EXPIRY_DATE policyuser END CMD
 sudo chage -E -1 policyuser (remove expiration date)
+
+
+Identity administration cleanup — Removing unused local accounts and groups so they do not remain on a system.
+userdel — Linux command used to remove a local user account.
+userdel -r USERNAME — Removes the user account and, when supported, the user’s home directory and mail spool.
+sudo userdel -r rhcsauser — Removes the practice user rhcsauser and requests removal of its home directory and mail spool.
+groupdel — Linux command used to remove a local group.
+sudo groupdel rhcsaaudit — Removes the supplementary group rhcsaaudit.
+getent — Queries system databases, such as the user (passwd) and group databases.
+getent passwd USERNAME — Looks up a user account in the system’s passwd database.
+getent group GROUPNAME — Looks up a group in the system’s group database.
+getent passwd rhcsauser — Checks whether rhcsauser still has a passwd database record.
+getent group rhcsaaudit — Checks whether rhcsaaudit still has a group database record.
+>/dev/null — Discards standard output, allowing a command to be used for its exit status without displaying its result.
+|| — Shell operator that runs the command on its right if the command on its left fails.
+&& — Shell operator that runs the command on its right only if the command on its left succeeds.
+getent ... >/dev/null || echo "..." — Prints the message when the lookup fails, as expected when the record has been removed.
+getent exit status — A lookup exits nonzero when the requested record does not exist.
+/home/rhcsauser — The expected home-directory path for rhcsauser; it should not exist after cleanup.
+rhcsaops — A local group that should be left in place for inspection.
+Empty group — A group that exists but has no listed members; after cleanup, rhcsaops should still exist and have an empty member list.
+Group member field — The fourth colon-separated field in a standard getent group result; it lists supplementary members.
+cut -d: -f4 — Extracts the fourth colon-separated field from a line, such as the member list in getent group rhcsaops.
+getent group rhcsaops — Confirms that rhcsaops remains present.
+Empty member-list check — The member field for rhcsaops should be empty after the temporary user is removed.
+test ! -d /home/rhcsauser — Tests that /home/rhcsauser does not exist as a directory.
+Cleanup verification — Confirm that rhcsauser and rhcsaaudit are absent, /home/rhcsauser is absent, and rhcsaops still exists with no listed members.
+
+usermod — Command for modifying an existing user account.
+sudo usermod OPTIONS USER — Runs usermod with administrative privileges to change an existing account.
+usermod -f DAYS USER — Sets how many days after a password expires before the account is disabled due to inactivity.
+usermod -e DATE USER — Sets the date on which the account expires.
+chage — Command for viewing and changing a user’s password-aging settings.
+usermod vs. chage — usermod changes broader account properties and can set some aging fields; chage focuses on password-aging information.
+Password aging — Rules that determine password expiration, minimum time between password changes, warning period, and inactivity behavior.
+Password expiration — A state in which the password is expired and must be changed.
+Account expiration — A date after which the account itself expires; it is distinct from password expiration.
+Force password change at next login — Set the last password-change date to 0, which makes the existing password immediately expired.
+chage -d 0 USER — Sets the last password-change date to day 0, requiring the user to change the password at the next login without changing it immediately.
+sudo chage -d 0 rhcsaexpire — Forces rhcsaexpire to change its password at its next login.
+chage -l USER — Displays a user’s password-aging policy and account-expiration information.
+sudo chage -l rhcsaexpire — Lists the configured aging policy for rhcsaexpire.
+/etc/shadow — Protected system file containing local account password information and password-aging fields.
+Shadow-file field separator — Fields in /etc/shadow are separated by colons (:).
+Shadow field 3, lastchg — Date of the last password change, stored as days since the Unix epoch; 0 means the user must change the password at the next login.
+Shadow field 4, min — Minimum number of days that must pass before the password can be changed again.
+Shadow field 5, max — Maximum number of days the password may be used before it expires.
+Shadow field 6, warn — Number of days before password expiration that the user receives a warning.
+Shadow field 7, inactive — Number of days after password expiration before the account is disabled due to inactivity.
+Shadow field 8, expire — Account-expiration date, stored as days since the Unix epoch.
+lastchg=0 — Key evidence in /etc/shadow that a password change is required at the next login.
+Durable policy fields — Password-aging values saved in /etc/shadow, where they can be checked after configuration.
+sudo — Runs a command with administrative privileges.
+awk -F: — Runs awk using a colon as the field separator, matching the /etc/shadow format.
+/^rhcsaexpire:/ — An awk pattern that selects the line beginning with the exact username rhcsaexpire.
+Shadow-field verification command — sudo awk -F: '/^rhcsaexpire:/ {print "lastchg=" $3, "min=" $4, "max=" $5, "warn=" $6, "inactive=" $7, "expire=" $8}' /etc/shadow prints the relevant aging fields.
+Final policy verification — Run sudo chage -l rhcsaexpire to review the policy, then inspect /etc/shadow to verify the stored values.
+date -d '2030-12-31 00:00:00 UTC' +%s — Converts the specified UTC date and time to Unix epoch seconds.
+Seconds-to-days conversion — Divide Unix epoch seconds by 86400 to convert a date into days since the Unix epoch, as used by the account-expiration field.
