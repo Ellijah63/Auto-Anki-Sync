@@ -8,5 +8,5 @@ Option 3: Best for Technical / Command-Line Courses (e.g., Linux, Networking, Cl
 ```
 
 ```
-"Turn the following all valuable technical notes into reversible Anki flashcard pairs (Term / Command | Definition / Behavior). Do not write questions. Keep each pair atomic (one concept per card) and phrased symmetrically so I can study them using Anki's 'Basic (and reversed card)' template. Do not miss any information"
+Option 3: Best for Technical / Command-Line Courses (e.g., Linux, Networking, Cloud)Use this when your notes include CLI commands, flags, or configuration paths where you want to test Command $\leftrightarrow$ Function recall."Turn the following technical notes into reversible Anki flashcard pairs (Term / Command | Definition / Behavior). Do not write questions. Keep each pair atomic (one concept per card) and phrased symmetrically so I can study them using Anki's 'Basic (and reversed card)' template. Do not miss any information." add context instead of specific argurments for example /path/to/file should just be [path] or [file] or [dir]
 ```
