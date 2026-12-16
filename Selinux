@@ -221,3 +221,141 @@ tclass (AVC field)	Audit log field specifying the object class (such as file or 
 sudo sealert -a /var/log/audit/audit.log	Command to analyze the audit log and output plain-English explanations and fixes for SELinux denials
 sealert -l [UUID]	Command to view detailed SELinux troubleshooting advice for a specific alert UUID
 audit2allow	Utility that generates custom SELinux policy allow rules from logged AVC denials
+
+
+
+
+
+
+SELinux Modes & Configuration
+
+    sestatus: Display detailed SELinux status, enabled state, policy name, current runtime mode, and config file mode.
+    getenforce: Output only the current SELinux runtime mode (Enforcing, Permissive, or Disabled).
+    sudo setenforce 0: Temporarily switch SELinux runtime mode to Permissive in memory until the next reboot or toggle.
+    sudo setenforce 1: Temporarily switch SELinux runtime mode to Enforcing in memory until the next reboot or toggle.
+    /etc/selinux/config: Main SELinux configuration file defining persistent boot-time mode and policy type.
+    SELINUX=enforcing: Persistent directive in /etc/selinux/config setting SELinux to Enforcing at boot.
+    SELINUX=permissive: Persistent directive in /etc/selinux/config setting SELinux to Permissive at boot.
+    grep '^SELINUX' /etc/selinux/config: Verify persistent SELinux mode and policy type settings in the config file.
+    sudo sed -i 's/[old_text]/[new_text]/' [file]: Perform an in-place stream text replacement directly inside [file].
+    sudo sed -i 's/[old]/[new]/g' [file]: Perform a global in-place text replacement across [file].
+    SELinux (Security-Enhanced Linux): Mandatory Access Control (MAC) layer enforcing security policy independently of standard Unix permissions.
+    SELinux Enforcing mode: Default active state that blocks unauthorized actions and logs policy denials.
+    SELinux Permissive mode: Diagnostic/troubleshooting state that allows unauthorized actions while logging policy violations.
+    SELinux Disabled mode: State where SELinux is completely turned off and loads, enforces, or logs nothing.
+    setenforce persistence: Changes active runtime mode immediately in memory without modifying /etc/selinux/config.
+    /etc/selinux/config persistence: Applies configured SELINUX= mode only after the next system reboot.
+    Containerized SELinux behavior: Shared-kernel containers may report Disabled or reject setenforce state changes.
+
+File Contexts & Labeling
+
+    SELinux security context: Security label ("ID badge") assigned to every file, directory, and process in SELinux.
+    SELinux vs. standard Linux permissions: SELinux blocks access if security contexts mismatch policy, even when standard permissions allow it.
+    SELinux context structure: Four colon-separated fields: user:role:type:level.
+    SELinux user field: First field in a security context (e.g., system_u).
+    SELinux role field: Second field in a security context (e.g., object_r).
+    SELinux type field (_t suffix): Third and most critical field for file access; identifies data/domain type for policy matching (e.g., httpd_sys_content_t, passwd_file_t).
+    SELinux level field: Fourth field in a security context (e.g., s0).
+    Creating a new file in SELinux: New files inherit the SELinux security context of their parent directory.
+    Moving a file (mv) in SELinux: Moved files retain their original SELinux security context from their previous location.
+    Common causes of incorrect SELinux file labels: Moving files, creating files in non-standard ways, large application deployments, restoring from backup, or copying content trees.
+    SELinux context mismatch / Effect of wrong labels: Access denial causing services to stop working when a file retains a label incompatible with its destination service, even if standard permissions allow access.
+
+Common Context Types
+
+    passwd_file_t: Assigned to system password files (such as /etc/passwd).
+    httpd_t: Domain type assigned to the running Apache HTTP server process.
+    httpd_sys_content_t: File context type required for static content read and served by a confined web server (httpd/Apache).
+    http_port_t: Standard port type allowing web servers like Nginx and Apache to bind to a port.
+    tmp_t / user_tmp_t: Assigned to temporary files (such as files created in /tmp).
+    etc_t: Used for system configuration files in /etc.
+    var_log_t: Used for log files.
+    root_t: Default context inherited by top-level directories created under /.
+    home_dir_t: Default context assigned to a user's base home directory (~).
+    user_home_t / admin_home_t: Default context types used for standard user/admin home and project directory files.
+
+Viewing, Querying & Modifying Contexts
+
+    ls -Z [file]: View the current SELinux security context of [file].
+    ls -Z .: View the SELinux security contexts of items in the current directory.
+    ls -Zd [dir]: View the SELinux security context of [dir] itself rather than its contents.
+    ls -Zd [dir] [file]: List SELinux security contexts for both the specified directory itself and the target file.
+    ls -ZR [dir]: Recursively view the current SELinux security contexts of [dir] and all files inside it.
+    matchpathcon [path]: Query the SELinux policy database for the expected default security label of [path].
+    matchpathcon -V [path]: Verify whether the current SELinux context of [path] matches the expected default label in the policy database, reporting any mismatch.
+    chcon: Immediately modify a file's SELinux context without updating policy (can be reverted by restorecon).
+    (/.*)? (SELinux fcontext regex): Regular expression matching the target directory itself as well as all files and subdirectories inside it.
+    sudo semanage fcontext -a -t [type] '[dir](/.*)?': Add a persistent SELinux file context policy rule for a directory and its recursive contents.
+    sudo semanage fcontext -a -t httpd_sys_content_t '[dir](/.*)?': Add a persistent SELinux rule labeling a directory and its contents as httpd_sys_content_t.
+    sudo semanage fcontext -l: List all configured SELinux file context policy rules.
+    sudo semanage port -a -t [type] -p [protocol] [port]: Permanently assign an SELinux port [type] label to [port] for [protocol].
+    restorecon [path]: Reset the SELinux file label of [path] to its correct default value defined by system policy.
+    restorecon -v [path]: Reset the SELinux file label of [path] to its default policy value with verbose output showing old and new contexts.
+    restorecon -Rv [dir] (or restorecon -R -v [dir]): Recursively reset the SELinux file labels of [dir] and all files inside it to their default policy values, listing every relabeled file.
+
+Managing Booleans
+
+    SELinux booleans: Policy switches that toggle specific confined service behaviors on or off without rewriting policy rules.
+    getsebool: Display the current runtime status (on or off) of SELinux booleans.
+    getsebool -a: List all SELinux booleans defined on the system and their current states.
+    getsebool -a | grep [service]: Filter the full list of SELinux booleans to show only those related to [service].
+    sudo getsebool -a | grep httpd | grep home: Check the status of Apache home-directory SELinux booleans.
+    getsebool [boolean]: Check the current runtime status (on or off) of a specific SELinux [boolean].
+    setsebool: Toggle SELinux booleans on or off.
+    setsebool [boolean] [on/off]: Temporarily change an SELinux [boolean] state until the next system reboot.
+    setsebool -P [boolean] [on/off]: Permanently change an SELinux [boolean] state by rewriting policy files to disk so it survives policy reloads and reboots.
+    -P flag (in setsebool): Makes an SELinux boolean change persistent across reboots.
+    httpd: Service domain name for the Apache Web Server in SELinux policy.
+    httpd_can_network_connect: Boolean controlling whether confined web server processes can initiate outbound network connections.
+    httpd_enable_homedirs: Boolean controlling whether Apache (httpd_t) can read user home directories.
+    sudo setsebool -P httpd_enable_homedirs on: Persistently enable the boolean allowing Apache access to user home directories.
+
+Troubleshooting Denials & Audit Logs
+
+    SELinux denial: Event recorded in audit logs when SELinux blocks an unauthorized action.
+    Three root causes of SELinux denials: Bad file/port label, missing boolean, or policy gap.
+    Standard SELinux troubleshooting workflow: Check audit logs, explain the denial, and generate/apply a targeted fix.
+    auditd: Linux Auditing System daemon that records system events and SELinux denials.
+    /var/log/audit/audit.log: Default log file where auditd records kernel audit events and raw SELinux AVC denial records.
+    AVC (Access Vector Cache): SELinux kernel cache and audit log event type recording permission checks and access denials.
+    denied { name_bind }: AVC log message indicating a process was blocked from binding to a network port.
+    denied { getattr } (AVC field): Audit log field identifying the specific file-attribute operation blocked by SELinux.
+    src=[port] (AVC field): Identifies the network port a process attempted to bind to.
+    scontext (AVC field): Shows the SELinux context of the source process.
+    tcontext (AVC field): Shows the SELinux context of the target resource.
+    tclass (AVC field): Specifies the object class (such as file or dir) of the target.
+    sudo grep [keyword] /var/log/audit/audit.log: Search the audit log for specific process or event entries.
+    sudo grep -E "[pattern1]|[pattern2]" [file]: Filter [file] using extended regular expressions to match multiple patterns.
+    sudo ausearch -m AVC -ts today: Query audit logs for SELinux AVC denials recorded today.
+    setroubleshoot-server: Package containing utilities (sealert) to decipher raw SELinux AVC denials and suggest human-readable remediation advice.
+    sudo sealert -a /var/log/audit/audit.log: Analyze the audit log and output plain-English explanations and fixes for SELinux denials.
+    sealert -l [UUID]: View detailed SELinux troubleshooting advice for a specific alert UUID.
+    audit2allow: Utility that generates custom SELinux policy allow rules from logged AVC denials.
+    audit2allow --version: Verify audit2allow installation and display its version.
+    audit2allow -w: Translate raw SELinux audit log denials from standard input into plain-English explanations.
+    sudo audit2allow -M [module]: Generate a custom SELinux .te source file and compiled .pp policy package from audit denials.
+    sudo audit2allow -a -M [module_name]: Read all denials from /var/log/audit/audit.log (-a) and generate/compile them into [module_name].pp (-M).
+    [module_name].te (Type Enforcement): Human-readable SELinux policy source file defining allow rules generated by audit2allow.
+    [module_name].pp (Policy Package): Binary compiled SELinux policy module loaded into the kernel via semodule.
+    sudo semodule -i [module_name].pp: Install or upgrade a compiled SELinux policy package into the active kernel policy.
+    sudo semodule -l: List all currently loaded SELinux policy modules.
+
+Web Server & General Linux Administration (Supporting Context)
+
+    /var/www/html: Standard Apache document root directory path for web server content (labeled httpd_sys_content_t).
+    /etc/httpd/conf/httpd.conf: Main Apache configuration file defining DocumentRoot and <Directory> paths.
+    mod_userdir: Apache module allowing users to publish web content from a public_html subdirectory.
+    /etc/httpd/conf.d/userdir.conf: Apache configuration file controlling user home directory web publishing (UserDir).
+    UserDir public_html: Directive in userdir.conf enabling Apache to serve content from ~/public_html.
+    sudo /usr/sbin/httpd -DFOREGROUND &: Launch Apache directly in the background when systemctl is unavailable.
+    sudo pkill httpd: Terminate all running Apache httpd processes.
+    chmod 711 ~: Set traverse-only (--x) permissions on a home directory so Apache can reach public_html.
+    chmod 755 ~/public_html: Set read and traverse (r-x) permissions on a user's public_html directory.
+    chmod 644 [file]: Set world-readable (r--) permissions on web files so Apache can serve them.
+    /etc/nginx/nginx.conf: Default primary configuration file path for the Nginx web server on RHEL systems.
+    listen [port];: Nginx directive specifying the IPv4 TCP port to bind and serve traffic on.
+    listen [::]:[port];: Nginx directive specifying the IPv6 TCP port to bind and serve traffic on.
+    curl http://localhost:[port]: Send an HTTP GET request to a local service listening on [port] to verify connectivity.
+    sudo dnf install -y [package]: Install a package automatically on RHEL-based systems without confirmation prompts.
+    sudo systemctl restart [service]: Stop and start [service] immediately to load configuration or policy changes.
+    sudo systemctl status [service]: Display current runtime state, PID, and recent log entries for [service].
