@@ -87,3 +87,56 @@ ls -d 	Lists a directory itself rather than listing its contents.
 ls -Z 	Displays SELinux security context information.
 var_t 	An example type label that may appear in the context of /var/www/html.
 httpd_sys_content_t on /var/www/html 	An example type label that may appear in the directory’s context.
+
+
+### SELinux Administration ###
+     %%% SELinux Modes %%%
+sestatus	Display detailed SELinux status, policy name, current runtime mode, and config file mode
+getenforce	Output only the current SELinux runtime mode (Enforcing, Permissive, or Disabled)
+sudo setenforce 0	Temporarily switch SELinux runtime mode to Permissive until reboot
+sudo setenforce 1	Temporarily switch SELinux runtime mode to Enforcing until reboot
+/etc/selinux/config	Main SELinux configuration file defining persistent boot-time mode
+SELINUX=enforcing	Persistent directive in /etc/selinux/config setting SELinux to Enforcing at boot
+SELINUX=permissive	Persistent directive in /etc/selinux/config setting SELinux to Permissive at boot
+sudo sed -i 's/[old_text]/[new_text]/' [file]	Perform an in-place stream text replacement directly inside [file]
+SELinux (Security-Enhanced Linux)	Mandatory Access Control (MAC) layer enforcing security policy independently of standard Unix permissions
+SELinux Enforcing mode	Default active state that blocks unauthorized actions and logs denials
+SELinux Permissive mode	Diagnostic state that allows unauthorized actions while logging policy violations
+SELinux Disabled mode	State where SELinux is completely turned off and enforces or logs nothing
+setenforce persistence	Changes active runtime mode immediately in memory without modifying /etc/selinux/config
+/etc/selinux/config persistence	Applies configured SELINUX= mode only after the next system reboot
+Containerized SELinux behavior	Shared-kernel containers may report Disabled or reject setenforce state changes
+     %%% File Contexts %%%
+SELinux security context	Security label ("ID badge") assigned to every file, directory, and process in SELinux
+SELinux vs. standard Linux permissions	SELinux blocks access if security contexts mismatch policy, even when standard permissions allow it
+ls -Z [file]	View the SELinux security context of a file
+ls -Z .	View the SELinux security contexts of items in the current directory
+ls -Zd [dir]	View the SELinux security context of a directory itself rather than its contents
+SELinux context structure	Four colon-separated fields: user:role:type:level
+SELinux user field	First field in a security context (e.g., system_u)
+SELinux role field	Second field in a security context (e.g., object_r)
+SELinux type field	Third and most critical field for file access; identifies data type for policy matching (e.g., httpd_sys_content_t, passwd_file_t)
+SELinux level field	Fourth field in a security context (e.g., s0)
+passwd_file_t	SELinux type label assigned to system password files (such as /etc/passwd)
+httpd_sys_content_t	SELinux type label identifying content that the web server (httpd/Apache) is allowed to read
+tmp_t / user_tmp_t	SELinux type labels assigned to temporary files (such as files created in /tmp)
+/var/www/html	Standard directory path for web server content
+Creating a new file in SELinux	New files inherit the SELinux security context of their parent directory
+Moving a file (mv) in SELinux	Moved files retain their original SELinux security context from their previous location
+SELinux context mismatch	Access denial caused when a file retains a label (e.g., tmp_t) incompatible with its destination service
+restorecon [file]	Command used to reset a file's SELinux context to match its current directory's default policy
+     %%% Restoring Contexts %%%
+ls -Z [file]	View the current SELinux security context of [file].
+ls -Zd [dir]	View the current SELinux security context of [dir] itself rather than its contents.
+ls -ZR [dir]	Recursively view the current SELinux security contexts of [dir] and all files inside it.
+matchpathcon [path]	Query the SELinux policy database for the expected default security label of [path].
+matchpathcon -V [path]	Verify whether the current SELinux context of [path] matches the expected default label in the policy database, reporting any mismatch.
+restorecon [path]	Reset the SELinux file label of [path] to its correct default value defined by the system policy.
+restorecon -v [path]	Reset the SELinux file label of [path] to its default policy value with verbose output showing the old and new contexts.
+restorecon -R -v [dir]	Recursively reset the SELinux file labels of [dir] and all files inside it to their default policy values, listing every relabeled file.
+etc_t	SELinux context type used for system configuration files in /etc.
+var_log_t	SELinux context type used for log files.
+user_home_t / admin_home_t	SELinux context types used for standard user home and project directory files.
+SELinux context "Type" field	The third colon-separated field of an SELinux security context label.
+Common causes of incorrect SELinux file labels	Moving files from one place to another, creating files in non-standard ways, large application deployments, restoring from backup, or copying content trees.
+Effect of wrong SELinux file labels	SELinux blocks access and services stop working even though the files exist normally.
