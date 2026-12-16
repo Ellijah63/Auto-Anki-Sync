@@ -49,46 +49,6 @@ sudo semanage fcontext -a -t httpd_sys_content_t '/custom(/.*)?'
 
 
 
-
-
-SELinux 	Security-Enhanced Linux; a Linux security system that enforces access-control policies.
-SELinux policy 	Rules that define which actions users and processes are allowed to perform.
-SELinux mode 	The state that determines how SELinux handles policy violations.
-Enforcing mode 	SELinux enforces policy by blocking prohibited actions and typically logging them.
-Permissive mode 	SELinux records policy violations without blocking the actions.
-Disabled mode 	SELinux is inactive and does not enforce its policy.
-sestatus 	Displays detailed SELinux status, including its current state and mode.
-getenforce 	Displays the current SELinux mode: Enforcing, Permissive, or Disabled.
-setenforce 0 	Temporarily changes the running SELinux mode to Permissive.
-setenforce 1 	Temporarily changes the running SELinux mode to Enforcing.
-setenforce value 0 	Selects Permissive mode for the running system.
-setenforce value 1 	Selects Enforcing mode for the running system.
-Runtime SELinux mode 	The mode active on the running system; setenforce changes it temporarily.
-Persistent SELinux mode 	The mode configured to be used at startup.
-/etc/selinux/config 	Configuration file for setting SELinux’s persistent mode.
-SELINUX=enforcing 	Configuration setting for Enforcing mode at startup.
-SELINUX=permissive 	Configuration setting for Permissive mode at startup.
-SELINUX=disabled 	Configuration setting to disable SELinux at startup.
-Permissive mode for troubleshooting 	Lets you observe and log policy violations without blocking the tested actions.
-Runtime mode versus persistent mode 	Runtime mode applies to the running system; persistent mode is configured for startup.
-
-SELinux context structure 	Four colon-separated fields: user:role:type:level.
-SELinux context example 	system_u:object_r:httpd_sys_content_t:s0 is an example of a complete SELinux context.
-SELinux context user field 	The first field; in system_u:object_r:httpd_sys_content_t:s0, it is system_u.
-SELinux context role field 	The second field; in system_u:object_r:httpd_sys_content_t:s0, it is object_r.
-SELinux context type field 	The third field; in system_u:object_r:httpd_sys_content_t:s0, it is httpd_sys_content_t.
-SELinux context level field 	The fourth field; in system_u:object_r:httpd_sys_content_t:s0, it is s0.
-SELinux type field 	Usually the most important context field for file permissions; it identifies the kind of data and is central to SELinux policy.
-httpd_sys_content_t 	A type indicating content that the web server (Apache/httpd) is allowed to read.
-SELinux type mismatch 	A common kind of SELinux problem in which a service’s type and a file’s type do not match, so policy does not allow their interaction.
-/var/www/html 	A directory typically used for web server content.
-ls -Zd /var/www/html 	Displays the SELinux context of /var/www/html itself.
-ls -d 	Lists a directory itself rather than listing its contents.
-ls -Z 	Displays SELinux security context information.
-var_t 	An example type label that may appear in the context of /var/www/html.
-httpd_sys_content_t on /var/www/html 	An example type label that may appear in the directory’s context.
-
-
 ### SELinux Administration ###
      %%% SELinux Modes %%%
 sestatus	Display detailed SELinux status, policy name, current runtime mode, and config file mode
@@ -140,3 +100,56 @@ user_home_t / admin_home_t	SELinux context types used for standard user home and
 SELinux context "Type" field	The third colon-separated field of an SELinux security context label.
 Common causes of incorrect SELinux file labels	Moving files from one place to another, creating files in non-standard ways, large application deployments, restoring from backup, or copying content trees.
 Effect of wrong SELinux file labels	SELinux blocks access and services stop working even though the files exist normally.
+    %%% Managing Booleans %%%
+SELinux booleans	Policy switches that toggle specific system behaviors on or off without rewriting policy rules
+getsebool	Command used to display the current status (on or off) of SELinux booleans
+getsebool -a	List all SELinux booleans defined on the system and their current states
+getsebool -a | grep [service]	Filter the full list of SELinux booleans to show only those related to [service]
+getsebool [boolean]	Check the current status (on or off) of a specific SELinux [boolean]
+httpd	Service domain name for the Apache Web Server in SELinux policy
+httpd_can_network_connect	SELinux boolean that controls whether the web server can make outbound network connections
+setsebool	Command used to toggle SELinux booleans on or off
+setsebool [boolean] [on/off]	Temporarily change an SELinux [boolean] state until the next system reboot
+setsebool -P [boolean] [on/off]	Permanently change an SELinux [boolean] state by rewriting policy files to disk
+-P flag (in setsebool)	Makes an SELinux boolean change persistent across reboots
+    %%% Troubleshooting Denials %%%
+SELinux denial	Event recorded in audit logs when SELinux blocks an unauthorized action
+Three root causes of SELinux denials	Bad file/port label, missing boolean, or policy gap
+setroubleshoot-server	Package containing utilities to decipher SELinux logs and suggest human-readable fixes
+sudo dnf install -y [package]	Install a package automatically on RHEL-based systems without confirmation prompts
+audit2allow --version	Verify audit2allow installation and display its version
+/etc/nginx/nginx.conf	Default Nginx configuration file path on RHEL systems
+listen [port];	Nginx directive specifying the IPv4 port the server listens on
+listen [::]:[port];	Nginx directive specifying the IPv6 port the server listens on
+sudo systemctl restart [service]	Restart a systemd service to apply configuration changes
+/var/log/audit/audit.log	Default log file recording system security events and SELinux denials
+AVC (Access Vector Cache)	Audit log event type indicating an SELinux access denial
+sudo grep [keyword] /var/log/audit/audit.log	Search the audit log for specific process or event entries
+denied { name_bind }	AVC log message indicating a process was blocked from binding to a network port
+src=[port]	AVC log field identifying the network port a process attempted to bind to
+audit2allow -w	Translate raw SELinux audit log denials from standard input into plain-English explanations
+audit2allow -a -M [module_name]	Read all audit log inputs (-a) and generate a custom SELinux policy module (-M)
+[module_name].te	Human-readable Type Enforcement text file containing generated SELinux allow rules
+[module_name].pp	Compiled SELinux policy package file ready for installation
+sudo semodule -i [module_name].pp	Install and activate a compiled SELinux policy module into the kernel
+Standard SELinux troubleshooting workflow	Check audit logs, explain the denial, and generate/apply a targeted fix
+    %%% Custom Port Service %%%
+/etc/nginx/nginx.conf	Primary configuration file for the Nginx web server
+listen [port];	Nginx directive specifying the IPv4 TCP port to bind and serve traffic on
+listen [::]:[port];	Nginx directive specifying the IPv6 TCP port to bind and serve traffic on
+sudo sed -i 's/[old]/[new]/g' [file]	Perform an in-place global text replacement across [file]
+sudo systemctl restart [service]	Stop and start [service] immediately to load configuration or policy changes
+sudo systemctl status [service]	Display current runtime state, PID, and recent log entries for [service]
+/var/log/audit/audit.log	Default log file recording kernel audit events and SELinux AVC denials
+AVC (Access Vector Cache)	SELinux kernel cache that records permission checks and logs security denials
+name_bind	SELinux socket permission controlling whether a process can bind to a network port
+sudo grep -E "[pattern1]|[pattern2]" [file]	Filter [file] using extended regular expressions to match multiple patterns
+sudo audit2allow -M [module]	Generate a custom SELinux .te source file and compiled .pp policy package from audit denials
+sudo audit2allow -a -M [module]	Read all denials from /var/log/audit/audit.log and compile them into [module].pp
+sudo semodule -i [module].pp	Install or upgrade a compiled SELinux policy package into the active kernel policy
+sudo semodule -l	List all currently loaded SELinux policy modules
+.te file (Type Enforcement)	Human-readable SELinux policy source file defining rules generated by audit2allow
+.pp file (Policy Package)	Binary compiled SELinux policy module loaded into the kernel via semodule
+curl http://localhost:[port]	Send an HTTP GET request to a local service listening on [port] to verify connectivity
+sudo semanage port -a -t [type] -p [protocol] [port]	Permanently assign an SELinux port [type] label to [port] for [protocol]
+http_port_t	Standard SELinux port type allowing web servers like Nginx and Apache to bind to a port
