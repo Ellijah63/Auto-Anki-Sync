@@ -392,6 +392,32 @@ chage -l [user]	Lists current password aging dates and policy thresholds for [us
 chage -E [YYYY-MM-DD] [user]	Sets an absolute account expiration date (-1 removes expiration)
 
     %%% Control File Permissions %%%
+File type char (-, d, l) in ls -l	First character of mode string: - regular file, d directory, l symbolic link
+Permission triplets (u, g, o)	Three 3-character sets after file type: User (owner), Group, and Others permissions
+r, w, x on regular files	r read content; w modify content; x execute as program/script
+r, w, x on directories	r list entries; w create/delete/rename entries (requires x too); x traverse/enter (cd) and access entries
+chmod [who][op][perms] [path]	Symbolic permission change: who (u, g, o, a), op (+, -, =), perms (r, w, x, s, t)
+Octal permission values	r = 4, w = 2, x = 1, none = 0; sum per triplet (rwx=7, rw-=6, r-x=5, r--=4, ---=0)
+chmod [OGO] [file]	Sets exact octal permissions for Owner, Group, and Others (644 rw-r--r--, 750 rwxr-x---, 770 rwxrwx---)
+chown [owner] [path]	Changes file/directory owner (requires root/sudo) while keeping group ownership unchanged
+chown [owner]:[group] [path]	Changes both owner and group ownership simultaneously
+chown :[group] [path]	Changes only group ownership (equivalent to chgrp)
+chown -R [owner]:[group] [dir]	Recursively changes ownership of [dir] and everything inside it
+SUID (4 octal / u+s) on executables	Runs executable with file owner's privileges rather than invoking user's (e.g., passwd writing /etc/shadow)
+s vs. S in owner execute slot	Lowercase s = SUID + owner x set; uppercase S = SUID set without owner x
+SGID (2 octal / g+s) on executables	Runs executable with file group owner's privileges
+SGID (2 octal / g+s) on directories	New files/subdirectories inside inherit the directory's group instead of creator's primary group
+s vs. S in group execute slot	Lowercase s = SGID + group x set; uppercase S = SGID set without group x
+Sticky Bit (1 octal / o+t, e.g., 1777)	On directories, restricts file deletion/renaming to file owner, directory owner, or root (e.g., /tmp); no effect on files
+t vs. T in others execute slot	Lowercase t = Sticky bit + others x set; uppercase T = Sticky bit set without others x
+umask	Displays current creation mask; removes masked permission bits from 666 (files) or 777 (directories)
+umask [mask]	Sets creation mask for current shell session (persist in shell init files like ~/.bashrc or /etc/profile)
+umask 0022 resulting defaults	Files: 644 (rw-r--r--); Directories: 755 (rwxr-xr-x)
+umask 0077 resulting defaults	Files: 600 (rw-------); Directories: 700 (rwx------)
+
+    %%% Monitor and Manage Processes in RHEL %%%
+
+
 
 ~~~~~~~~~~ORG~~~~~~~~~~~
 
