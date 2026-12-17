@@ -225,8 +225,173 @@ audit2allow	Utility that generates custom SELinux policy allow rules from logged
 ### Red Hat System Administration (RH124) Certification Labs ###
 
     %%% Access the Command Line %%%
+whoami	Prints the effective username of the current logged-in user
+date	Displays or sets the system date and time (default format includes day, month, date, time, time zone, and year)
+date +%R	Displays the current time in 24-hour HH:MM format
+date +%x	Displays the current date in MM/DD/YYYY format
+[cmd1]; [cmd2]	Runs multiple commands sequentially on a single line
+passwd	Changes a user's password interactively (prompts for current and new password without echoing typed characters)
+Ctrl+C (in terminal/prompts)	Interrupts/cancels the running command or prompt and returns to the shell
+file [path]	Identifies a file or directory's type by content/metadata rather than relying on file extensions
+/etc/passwd	System configuration file storing user account information (ASCII text)
+/bin/bash	Executable binary for the Bash shell (ELF 64-bit LSB pie executable)
+/home	Directory containing user home directories
+cat [file]	Displays full file contents to standard output
+cat [file1] [file2]	Concatenates and displays the contents of multiple files in order
+echo "[text]" > [file]	Writes text to a file, overwriting any existing content
+head [file]	Displays the first 10 lines of a file by default
+head -n [N] [file]	Displays the first N lines of a file
+tail [file]	Displays the last 10 lines of a file by default
+tail -n [N] [file]	Displays the last N lines of a file
+wc [file]	Prints line, word, and character/byte counts for a file
+wc -l [file]	Counts only the number of lines in a file
+wc -w [file]	Counts only the number of words in a file
+wc -c [file]	Counts only the number of characters/bytes in a file
+history	Displays a numbered list of previously executed commands from current and prior sessions
+![N]	Re-executes history command at line number N (echoes command before running)
+![prefix]	Re-executes the most recent history command starting with [prefix]
+\ at end of line	Continues a command onto the next line (shows continuation prompt such as >)
+Ctrl+A	Moves cursor to the beginning of the command line
+Ctrl+E	Moves cursor to the end of the command line
+Ctrl+U	Deletes text from the cursor back to the beginning of the command line
+Ctrl+K	Deletes text from the cursor forward to the end of the command line
+Ctrl+LeftArrow or Alt+B	Moves cursor backward one word on the command line
+Ctrl+RightArrow or Alt+F	Moves cursor forward one word on the command line
+Ctrl+R	Starts reverse incremental search through command history (Ctrl+R for older matches, Enter to run, arrow keys to edit)
 
+    %%% Manage Files and Directories in RHEL %%%
+pwd	Prints the full path of the current working directory
+pwd -P	Prints the physical directory path, resolving symbolic links
+ls [path]	Lists files and subdirectories in the target or current directory
+ls -l [path]	Lists detailed metadata (permissions, link count, owner, group, size, timestamp)
+ls -a [path]	Lists all entries including hidden dot-files, . (current), and .. (parent)
+ls -la [path]	Combines -l and -a to show detailed info for all entries including hidden ones
+ls -R [path]	Lists directory contents and all subdirectories recursively
+ls -i [path]	Displays each file or directory's inode number
+cd [dir]	Changes current working directory to [dir], or to the user's home directory if omitted
+cd -	Switches back to the previous working directory
+cd ..	Moves up one level to the parent directory (../.. chains multiple levels up)
+touch [file...]	Creates empty files or updates timestamps of existing files without altering content
+mkdir [dir...]	Creates one or more new directories
+mkdir -p [path]	Creates a directory path and any missing parent directories without error
+cp [src] [dst]	Copies a file to a destination file or directory (overwrites existing targets by default)
+cp -r [src_dir] [dst]	Recursively copies a directory and all of its contents
+mv [src] [dst]	Moves or renames a file or directory while preserving its content
+mv -v [src] [dst]	Moves or renames with verbose output showing source-to-target operations
+rm [file...]	Permanently removes specified files (does not remove directories by default)
+rm -r [dir...]	Recursively removes directories and everything inside them
+rm -i [target...]	Prompts for confirmation (y/n) before removing each item
+rm -f [target...]	Forces removal without confirmation prompts (overrides -i if both are given)
+rmdir [dir...]	Removes empty directories only; fails if a directory is non-empty
+ln [target] [link]	Creates a hard link pointing directly to [target]'s inode on the same filesystem
+Hard link behavior	Shares the same inode and data blocks; survives deleting original name until last link is removed; cannot span filesystems or link directories
+ln -s [target] [link]	Creates a symbolic (soft) link storing [target]'s path rather than sharing an inode
+Symbolic link behavior	Shown with leading l and -> in ls -l; can link directories and cross filesystems; becomes a dangling/broken link if [target] is deleted
+df	Displays available disk space and mounted filesystems (useful for checking hard-link filesystem boundaries)
+* (globbing)	Matches zero or more characters in filenames (e.g., *.txt matches any .txt file)
+? (globbing)	Matches any single character in a filename (e.g., file?.log matches one char before .log)
+[abc...] (globbing)	Matches any single character listed inside the brackets
+[!abc...] (globbing)	Matches any single character not listed inside the brackets
+[[:alpha:]] / [[:digit:]]	POSIX character classes matching a single alphabetic character or a single digit (0-9)
+~ / ~[user]	Tilde expansion: ~ expands to current user's home directory; ~[user] expands to [user]'s home directory
+{a,b,c} / {start..end}	Brace expansion: generates comma-separated strings or sequential/alphabetic ranges
+[VAR]=[value] & $[VAR] / ${[VAR]}	Assigns a shell variable and expands its stored value
+$([cmd]) or `[cmd]`	Command substitution: replaces the expression with [cmd]'s standard output ($(...) is preferred and nestable)
+\ (backslash escape)	Escapes the immediately following single character to prevent shell interpretation
+'...' (single quotes)	Preserves literal text and disables all shell expansions inside the quotes
+"..." (double quotes)	Prevents globbing and word splitting while still allowing $VAR and $(cmd) expansion
 
+    %%% Get Command-Line Help %%%
+man [cmd]	Opens the manual page for [cmd] in the pager
+Spacebar or PageDown (in man)	Scrolls forward (down) one full screen
+PageUp (in man)	Scrolls backward (up) one full screen
+DownArrow / UpArrow (in man)	Scrolls forward (down) or backward (up) one line
+d / u (in man)	Scrolls forward (down) or backward (up) one half-screen
+g / Shift+G (in man)	Jumps to the start (g) or end (Shift+G) of the man page
+q (in man)	Exits the man page pager and returns to the shell prompt
+/[pattern] (in man)	Searches forward (down) for [pattern] within the open man page and jumps to first match
+n / Shift+N (in man)	Repeats the active search forward (n) or backward (Shift+N)
+man -k [keyword]	Searches man page titles and short descriptions for [keyword] (equivalent to apropos)
+apropos [keyword]	Searches man page titles and one-line descriptions for [keyword] (equivalent to man -k)
+man -K [keyword]	Performs a slow full-text search across all installed man pages for [keyword]
+Enter / Ctrl+D / Ctrl+C (at man -K prompt)	Enter views the matched page; Ctrl+D skips to next match; Ctrl+C quits the search
+UBI9 man page caveat	Streamlined UBI9 container images include a smaller set of installed man pages than full RHEL installations
+
+    %%% Edit Text and User Pipelines %%%
+File descriptor 0 (stdin)	Standard input stream, typically read from the keyboard
+File descriptor 1 (stdout)	Standard output stream, typically written to the terminal screen
+File descriptor 2 (stderr)	Standard error stream, typically written to the terminal screen for error messages
+[cmd] > [file]	Redirects stdout to [file], creating it if absent or overwriting existing contents
+[cmd] >> [file]	Redirects stdout to [file], creating it if absent or appending to the end
+[cmd] 2> [file]	Redirects stderr (FD 2) to [file], separating errors from stdout
+[cmd] 2> /dev/null	Discards stderr by sending it to the null device
+[cmd] > [file] 2>&1	Redirects stdout to [file] and redirects stderr to the same target as stdout (order matters)
+[cmd] &> [file] (Bash)	Bash shorthand equivalent to > [file] 2>&1 for redirecting combined stdout and stderr
+[cmd] >> [file] 2>&1 or &>> [file]	Appends combined stdout and stderr to [file]
+[cmd1] | [cmd2]	Pipe operator: connects stdout of [cmd1] to stdin of [cmd2]
+[cmd] | less	Pipes long command output into an interactive pager (q to quit)
+grep [pattern]	Filters input lines matching [pattern]
+grep -v [pattern]	Invert match: filters out lines matching [pattern]
+sort	Sorts lines of text
+uniq	Reports or omits repeated adjacent lines (commonly paired after sort)
+tee [file]	Reads stdin, writes simultaneously to stdout and [file] (overwrites [file] by default)
+tee -a [file]	Reads stdin, writes simultaneously to stdout and appends to [file]
+Normal Mode (Vim)	Default mode on open where keys act as navigation, editing, and operator commands
+Insert Mode (Vim)	Mode for inserting text into the buffer (i inserts at cursor; Esc returns to Normal Mode)
+Visual Mode (Vim)	Mode for selecting text regions (v char-wise, Shift+V line-wise, Ctrl+V block-wise; Esc exits)
+Command-Line / Ex Mode (Vim)	Entered via : from Normal Mode to run commands like saving, quitting, or searching
+h / j / k / l (Vim Normal)	Moves cursor left (h), down (j), up (k), or right (l)
+:w	Writes/saves the current file in Vim
+:q	Quits Vim (fails if there are unsaved changes)
+:wq	Saves changes and quits Vim
+:q!	Forces quit and discards unsaved changes in Vim
+Shift+V then y then p (Vim)	Selects current line visually, yanks (copies) it, and puts (pastes) it below the cursor
+dd (Vim Normal)	Deletes the current line
+u (Vim Normal)	Undoes the last change
+[VAR]=[value]	Sets a local shell variable (no spaces around =); temporary unless placed in startup files like ~/.bashrc
+$[VAR] or ${[VAR]}	Expands variable value (${...} clearly delimits name when adjacent to other characters)
+set	Lists all currently set shell variables and shell functions
+unset [VAR]	Removes/unsets a shell or environment variable
+export [VAR]=[value] or export [VAR]	Marks a variable for inheritance by child processes as an environment variable
+env	Lists current environment variables
+export -n [VAR]	Unexports a variable back to a local shell variable without unsetting its value
+alias [name]='[cmd]'	Defines a shortcut [name] expanding to [cmd] for the current session
+alias	Lists all currently defined aliases
+unalias [name]	Removes a defined alias [name]
+
+    %%% Manage Local Users and Groups %%%
+id [user]	Displays UID, primary GID, secondary groups, and SELinux context for [user] (or current user if omitted)
+ls -ld [dir]	Displays metadata and ownership (user column 3, group column 4) of [dir] itself rather than its contents
+ps -au	Lists processes with a terminal (a) showing associated usernames (u) in the first column
+/etc/passwd (7 colon-separated fields)	User account database: username:password_placeholder:UID:GID:GECOS_comment:home_dir:login_shell
+/etc/group (4 colon-separated fields)	Group database: group_name:password_placeholder:GID:secondary_member_list
+Primary vs. secondary groups	User has one primary GID (in /etc/passwd) used for new file group ownership, plus zero or more secondary groups (in /etc/group) granting additional access
+User Private Group (UPG)	Group sharing a regular user's name and primary GID, with that user as sole member, simplifying file permissions
+su - [user]	Starts a login shell as [user] (defaults to root), loading target environment and PATH
+sudo -i	Opens an interactive root login shell via sudo, preserving accountability/logging to the invoking user
+/etc/shadow	Root-only file storing password hashes/salts and aging fields; x in /etc/passwd points here
+/etc/sudoers & visudo	Main sudo policy file; edit only via visudo to prevent concurrent edits and validate syntax
+%wheel ALL=(ALL:ALL) ALL	sudoers rule allowing wheel group members (%wheel) on any host to run any command as any user and group
+useradd [user]	Creates a local user (default UID >= 1000, /home/[user], /bin/bash; password locked/unset until set)
+passwd [user]	Sets or changes [user]'s password interactively
+usermod -c "[comment]" [user]	Updates the GECOS comment/description field for [user] in /etc/passwd
+usermod -L [user] / -U [user]	Locks (-L) or unlocks (-U) [user]'s account password to block or allow login
+userdel [user]	Deletes [user]'s account entry while leaving home directory/files behind (can create orphaned numeric IDs)
+userdel -r [user]	Deletes [user] and removes their home directory and mail spool
+groupadd [group]	Creates a new group using the next available GID from /etc/login.defs
+groupadd -g [GID] [group]	Creates a new group with an explicit numeric [GID]
+groupmod -n [new_name] [old_name]	Renames an existing group while keeping its GID
+groupmod -g [GID] [group]	Changes an existing group's GID
+usermod -aG [grp1,grp2] [user]	Appends [user] to secondary groups (-a with -G prevents overwriting existing secondary groups)
+usermod -g [group] [user]	Changes [user]'s primary group (and removes old primary group from secondary list if applicable)
+groupdel [group]	Deletes [group] (fails if [group] is still the primary group of any user)
+/etc/shadow colon-separated fields	user:hash_field:last_change_days:min_days:max_days:warn_days:inactive_days:expire_days:reserved
+$6$... in /etc/shadow	Indicates SHA-512 password hashing algorithm (RHEL 9 default) followed by salt and hash
+chage -m [N] -M [N] -W [N] -I [N] [user]	Sets min days between changes (-m), max age (-M), expiry warning days (-W), and post-expiry inactivity days before lock (-I)
+chage -l [user]	Lists current password aging dates and policy thresholds for [user]
+chage -E [YYYY-MM-DD] [user]	Sets an absolute account expiration date (-1 removes expiration)
+
+    %%% Control File Permissions %%%
 
 ~~~~~~~~~~ORG~~~~~~~~~~~
 
