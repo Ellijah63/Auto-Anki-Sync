@@ -222,6 +222,10 @@ sudo sealert -a /var/log/audit/audit.log	Command to analyze the audit log and ou
 sealert -l [UUID]	Command to view detailed SELinux troubleshooting advice for a specific alert UUID
 audit2allow	Utility that generates custom SELinux policy allow rules from logged AVC denials
 
+### Red Hat System Administration (RH124) Certification Labs ###
+
+    %%% Access the Command Line %%%
+
 
 
 ~~~~~~~~~~ORG~~~~~~~~~~~
