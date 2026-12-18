@@ -449,7 +449,25 @@ r (in top)	Prompts for PID and nice value to renice a process
 q (in top)	Quits top and returns to the shell
 
     %%% Control Services and Daemons %%%
-
+systemctl list-units --type=service	Lists loaded, active service units (UNIT, LOAD, ACTIVE, SUB, DESCRIPTION)
+systemctl list-units --type=service --all	Lists all service units including inactive, dead, or failed units
+systemctl list-unit-files --type=service	Lists installed unit files and boot states (enabled, disabled, static, masked, alias)
+systemctl status [unit]	Shows unit load/enable state, active runtime state, main PID, cgroup, resource usage, and recent logs
+systemctl is-active [unit]	Quick check returning active (or inactive/failed) for scripting
+systemctl is-enabled [unit]	Quick check returning boot enablement state (enabled, disabled, static, masked)
+systemctl is-failed [unit]	Quick check reporting whether [unit] is in a failed state
+systemctl daemon-reload	Reloads systemd manager configuration after creating or editing unit files
+systemctl start [unit]	Starts [unit] immediately (typically requires root/sudo)
+systemctl stop [unit]	Stops [unit] immediately and runs ExecStop if configured
+systemctl restart [unit]	Stops then starts [unit], assigning a new main PID
+systemctl reload [unit]	Reloads [unit]'s configuration without full restart (requires ExecReload; fails if unsupported)
+systemctl reload-or-restart [unit]	Reloads [unit] if supported, otherwise falls back to restarting it
+systemctl enable [unit]	Creates target .wants symlinks so [unit] starts automatically at boot
+systemctl disable [unit]	Removes .wants symlinks so [unit] no longer starts automatically at boot
+systemctl enable --now [unit]	Enables [unit] for boot and starts it immediately
+systemctl disable --now [unit]	Stops [unit] immediately and disables it for boot
+systemctl mask [unit]	Symlinks /etc/systemd/system/[unit] to /dev/null, blocking manual and automatic starts (avoid overwriting custom unit files directly)
+systemctl unmask [unit]	Removes the /dev/null mask symlink to restore unit availability (does not auto-start the service)
 
 
 ~~~~~~~~~~ORG~~~~~~~~~~~
