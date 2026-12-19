@@ -449,25 +449,60 @@ r (in top)	Prompts for PID and nice value to renice a process
 q (in top)	Quits top and returns to the shell
 
     %%% Control Services and Daemons %%%
-systemctl list-units --type=service	Lists loaded, active service units (UNIT, LOAD, ACTIVE, SUB, DESCRIPTION)
-systemctl list-units --type=service --all	Lists all service units including inactive, dead, or failed units
-systemctl list-unit-files --type=service	Lists installed unit files and boot states (enabled, disabled, static, masked, alias)
-systemctl status [unit]	Shows unit load/enable state, active runtime state, main PID, cgroup, resource usage, and recent logs
-systemctl is-active [unit]	Quick check returning active (or inactive/failed) for scripting
-systemctl is-enabled [unit]	Quick check returning boot enablement state (enabled, disabled, static, masked)
-systemctl is-failed [unit]	Quick check reporting whether [unit] is in a failed state
-systemctl daemon-reload	Reloads systemd manager configuration after creating or editing unit files
-systemctl start [unit]	Starts [unit] immediately (typically requires root/sudo)
-systemctl stop [unit]	Stops [unit] immediately and runs ExecStop if configured
-systemctl restart [unit]	Stops then starts [unit], assigning a new main PID
-systemctl reload [unit]	Reloads [unit]'s configuration without full restart (requires ExecReload; fails if unsupported)
-systemctl reload-or-restart [unit]	Reloads [unit] if supported, otherwise falls back to restarting it
-systemctl enable [unit]	Creates target .wants symlinks so [unit] starts automatically at boot
-systemctl disable [unit]	Removes .wants symlinks so [unit] no longer starts automatically at boot
-systemctl enable --now [unit]	Enables [unit] for boot and starts it immediately
-systemctl disable --now [unit]	Stops [unit] immediately and disables it for boot
-systemctl mask [unit]	Symlinks /etc/systemd/system/[unit] to /dev/null, blocking manual and automatic starts (avoid overwriting custom unit files directly)
-systemctl unmask [unit]	Removes the /dev/null mask symlink to restore unit availability (does not auto-start the service)
+systemctl;Primary systemd CLI tool for managing RHEL/systemd services and lifecycles
+systemctl list-units --type=service;Lists loaded, currently active service units
+UNIT (systemctl list-units);Service unit name, typically ending in .service
+LOAD (systemctl list-units);Whether systemd parsed and loaded unit config into memory (loaded = success)
+ACTIVE (systemctl list-units);High-level unit activation state (active, inactive, failed)
+SUB (systemctl list-units);Low-level activation detail state (running, dead, exited)
+DESCRIPTION (systemctl list-units);Short summary of what the unit does
+systemctl list-units --type=service --all;Lists all service units regardless of activation state (including inactive/failed)
+systemctl list-unit-files --type=service;Lists installed service unit files with boot STATE and VENDOR PRESET
+enabled (unit file state);Configured to start automatically at boot
+disabled (unit file state);Not configured to start automatically at boot
+static (unit file state);Cannot be enabled directly; activated as a dependency of another unit
+masked (unit file state);Blocked from starting manually or at boot via /dev/null symlink
+alias (unit file state);Alternate name linking to another unit file
+systemctl status [unit];Shows load/enablement path, active state, PID, tasks, memory, CPU, cgroup, recent logs
+Loaded: (systemctl status);Unit load status, unit file path, enablement state, and vendor preset
+Active: (systemctl status);Current runtime state (active (running), active (exited), inactive (dead), failed) and uptime
+Main PID (systemctl status);Primary process ID and command name for the service
+Tasks (systemctl status);Current thread/task count and limit for the service
+Memory (systemctl status);Memory consumed by the service
+CPU (systemctl status);Cumulative CPU time consumed by the service
+CGroup (systemctl status);Control group hierarchy managing the service's resources
+systemctl is-active [unit];Prints quick runtime state (active, inactive, failed) for scripts
+systemctl is-enabled [unit];Prints quick boot enablement state (enabled, disabled, static, masked)
+systemctl is-failed [unit];Prints failed if failed; otherwise inactive (non-zero exit) on real systemd
+/etc/systemd/system/[file].service;Admin-created or overridden systemd service unit directory
+/usr/lib/systemd/system/[file].service;Vendor/package-installed systemd service unit directory
+[Unit] (unit section);Metadata and ordering directives (Description, After)
+Description=;Human-readable unit summary
+After=;Ordering constraint specifying units that should start before this unit
+[Service] (unit section);Runtime execution, restart, and reload directives
+Type=simple;Main process is the ExecStart command itself
+ExecStart=;Command executed when starting the service
+ExecStop=;Command executed when stopping the service
+Restart=on-failure;Restarts service if it exits with a non-zero status
+[Install] (unit section);Enablement target links (WantedBy) used during enable/disable
+WantedBy=multi-user.target;Enables service under multi-user non-graphical boot target
+systemctl daemon-reload;Reloads systemd unit definitions after adding or editing unit files
+systemctl start [unit];Starts a service immediately (requires root/sudo)
+systemctl stop [unit];Stops a running service and runs ExecStop
+systemctl restart [unit];Stops then starts a service; assigns a new Main PID
+systemctl reload [unit];Applies config changes without downtime or PID change; requires ExecReload
+ExecReload=;Service directive defining command used to reload config in place
+systemctl reload-or-restart [unit];Reloads if supported; falls back to restarting (starts if stopped)
+systemctl enable [unit];Creates target .wants symlinks for boot startup
+/etc/systemd/system/multi-user.target.wants/;Directory holding symlinks for services enabled on multi-user.target
+systemctl enable --now [unit];Enables service for boot and starts it immediately
+systemctl disable [unit];Removes target .wants symlinks to prevent boot startup
+systemctl disable --now [unit];Disables service for boot and stops it immediately
+systemctl mask [unit];Symlinks [unit] in /etc/systemd/system to /dev/null to block activation
+systemctl unmask [unit];Removes /dev/null mask symlink; does not start the service
+Container systemctl caveat;Symlink state may update while PID 1 runtime/persistence differs from a systemd VM
+
+    %%% Configure and Secure SSH %%%
 
 
 ~~~~~~~~~~ORG~~~~~~~~~~~
