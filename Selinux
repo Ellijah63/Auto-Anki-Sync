@@ -503,7 +503,55 @@ systemctl unmask [unit];Removes /dev/null mask symlink; does not start the servi
 Container systemctl caveat;Symlink state may update while PID 1 runtime/persistence differs from a systemd VM
 
     %%% Configure and Secure SSH %%%
-
+SSH (Secure Shell);Cryptographic client-server protocol for secure remote network services over untrusted networks
+ssh;OpenSSH client that initiates remote connections
+sshd;OpenSSH daemon/server that accepts incoming SSH connections
+sudo dnf install -y openssh-clients openssh-server nano;Non-interactively installs OpenSSH client, server, and nano editor on RHEL-based systems
+systemctl start sshd;Starts the sshd service immediately
+systemctl enable sshd;Enables sshd to start automatically at boot
+systemctl status sshd;Displays sshd runtime state (exit view with q)
+ssh [user]@[host];Connects to [host] as [user] (defaults to current local username if omitted)
+Host authenticity prompt (yes);First-connection MITM check that records the server's public key fingerprint in [home]/.ssh/known_hosts
+exit;Closes an interactive SSH session and returns to the prior shell
+Password prompt on ssh root@[host];Does not by itself prove whether direct root login is permitted by server policy
+ssh [user]@[host] [command];Executes [command] remotely without opening an interactive shell
+[home]/.ssh/known_hosts;Client file storing recorded server host keys (e.g., ssh-ed25519, ssh-rsa, ecdsa-sha2-nistp256) to detect changes
+[home]/.ssh/known_hosts.old;Backup copy of the previous [home]/.ssh/known_hosts file created after updates
+Host key mismatch warning;Security alert indicating a changed or spoofed server key; blocks connection under strict checking
+SSH key-pair authentication;Cryptographic login using a secret private key locally and a matching public key on the server
+ssh-keygen -t rsa;Generates a 3072-bit RSA key pair (defaults to [file] and [file].pub)
+Empty ssh-keygen passphrase;Skips passphrase prompts for direct passwordless use, at the cost of lower key-at-rest security
+0600 (rw-------) on private key [file];Required restrictive permission so only the owner can read or write the private key
+ssh-copy-id [user]@[host];Appends default public key to remote [home]/.ssh/authorized_keys for key-based login
+ssh-agent;Background daemon holding decrypted private keys in memory for a session
+eval "$(ssh-agent)";Starts ssh-agent and exports its PID and socket variables into the current shell
+ssh-keygen -t rsa -f [file];Generates an RSA key pair at custom path [file] and [file].pub
+ssh-copy-id -i [file].pub [user]@[host];Installs a specific public key [file].pub onto [host]
+ssh -o IdentitiesOnly=yes -i [file] [user]@[host];Forces SSH to offer only the explicitly specified private key [file]
+ssh-add [file];Loads private key [file] (prompting for passphrase once) into the running ssh-agent
+ssh-add -l;Lists SHA256 fingerprints and identities currently loaded in ssh-agent
+tee [file];Writes command output to both stdout and [file]
+-o BatchMode=yes;Disables interactive password and passphrase prompts during SSH authentication
+ssh -o BatchMode=yes -o IdentitiesOnly=yes -i [file].pub [user]@[host] id -un;Verifies agent-backed key auth using [file].pub and prints the remote username non-interactively
+ssh-add -D;Removes all identities from ssh-agent, restoring passphrase/auth prompts
+eval "$(ssh-agent -k)";Stops the current ssh-agent and clears its environment variables from the shell
+ssh -v [user]@[host];Enables level-1 client debug logging for SSH troubleshooting
+ssh -vv [user]@[host];Enables level-2 (more detailed) client debug logging
+ssh -vvv [user]@[host];Enables level-3 (maximum) client debug logging
+Connection refused (-p [port]);Indicates no listening service accepted TCP connections on [port]
+Cannot assign requested address (-p [port]);Client/socket error reported in lab when connecting to an invalid/unreachable [port] alias
+ssh-keygen -R [host];Removes all cached host-key entries for [host] from [home]/.ssh/known_hosts and saves [file].old
+[home]/.ssh/config;Per-user SSH client config defining Host aliases, HostName, User, Port, and IdentityFile
+Host [alias] (HostName, User, IdentityFile);Client config block mapping [alias] to target host, account, and private key
+Host [alias] (Port);Client config block overriding the default SSH port (22) with [port]
+sshd -T -C user=[user],host=[host],addr=[ip];Prints effective sshd policy including defaults, includes, and Match rules for [user]/[host]/[ip]
+permitrootlogin yes;Effective sshd policy allowing root authentication with valid credentials
+permitrootlogin no;Effective sshd policy blocking direct root SSH login
+permitrootlogin prohibit-password;Effective sshd policy blocking root passwords/keyboard-interactive auth while allowing keys (without-password alias)
+passwordauthentication yes;Effective sshd policy allowing SSH password authentication for the matched connection
+passwordauthentication no;Effective sshd policy disabling SSH password authentication for the matched connection
+ssh -4 -o BatchMode=yes -o PreferredAuthentications=publickey [alias] whoami;Forces IPv4 public-key-only non-interactive login via [alias] and returns remote username
+Key-based login vs. PasswordAuthentication;Successful public-key login can occur whether passwordauthentication is yes or no
 
 ~~~~~~~~~~ORG~~~~~~~~~~~
 
