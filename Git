@@ -1,2 +1,19 @@
 ### Git for Beginners ###
     %%% Your First Git Lab %%%
+git init | Initialize a new, empty Git repository in the current directory
+git status | Display the current branch, staged changes, and untracked files
+git add [file] | Stage [file] so it is included in the next commit
+git commit -m "[message]" | Save staged changes as a new commit snapshot with the description [message]
+git log | View the repository's commit history (hash, author, date, and message)
+q (in git log) | Exit a full-screen Git pager view and return to the command line
+Git repository | The hidden .git/ database that tracks a project's version history
+Branch | An independent timeline of commits within a repository
+master | The default main branch name (in this lab environment)
+Untracked file | A file in the working directory that Git sees but is not yet tracking
+Staging area | The holding space where changes wait before being sealed into a commit
+Commit | A permanent snapshot (save point) of all staged project changes
+Commit hash | The unique alphanumeric identifier assigned to a specific commit
+HEAD -> [branch] | The pointer in git log indicating the currently checked-out commit/branch
+git rm --cached [file] | Unstage a file without deleting it from the working directory
+
+    %%% Git Config Management %%%
