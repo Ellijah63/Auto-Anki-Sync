@@ -29,14 +29,14 @@ ldapsearch: -b [base-dn]	Specifies the starting directory suffix (search base) f
 [sssd] services = nss	Enables identity lookup (users/groups) in SSSD
 [sssd] config_file_version = 2	Declares the SSSD configuration schema version
 [sssd] domains = [domain]	Lists active identity domain sections to load in SSSD
-id_provider = ldap	Tells SSSD to retrieve user and group identities from LDAP
-auth_provider = none	Disables authentication handling in the SSSD domain (identity lookup only)
-ldap_uri = [uri]	Sets the LDAP server address for SSSD connections
-ldap_search_base = [base-dn]	Sets the directory root DN where SSSD searches for entries
-cache_credentials = false	Disables offline password caching in SSSD
-enumerate = true	Forces SSSD to cache and list all directory users/groups (e.g., for getent)
-ldap_id_use_start_tls = false	Disables StartTLS encryption for LDAP identity queries
-ldap_tls_reqcert = never	Skips TLS certificate verification for LDAP connections
+[domain/*.example] id_provider = ldap	Tells SSSD to retrieve user and group identities from LDAP
+[domain/*.example] auth_provider = none	Disables authentication handling in the SSSD domain (identity lookup only)
+[domain/*.example] ldap_uri = [uri]	Sets the LDAP server address for SSSD connections
+[domain/*.example] ldap_search_base = [base-dn]	Sets the directory root DN where SSSD searches for entries
+[domain/*.example] cache_credentials = false	Disables offline password caching in SSSD
+[domain/*.example] enumerate = true	Forces SSSD to cache and list all directory users/groups (e.g., for getent)
+[domain/*.example] ldap_id_use_start_tls = false	Disables StartTLS encryption for LDAP identity queries
+[domain/*.example] ldap_tls_reqcert = never	Skips TLS certificate verification for LDAP connections
 sudo chmod 600 /etc/sssd/sssd.conf	Restricts SSSD config file to root read/write only (required by SSSD)
 sudo systemctl restart sssd	Applies changes to /etc/sssd/sssd.conf or /etc/nsswitch.conf
 grep -E '^(passwd|group):' /etc/nsswitch.conf	Displays the current lookup order for users and groups
