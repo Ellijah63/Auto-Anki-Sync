@@ -1,1 +1,48 @@
-
+slapd	LDAP server daemon that stores directory entries
+ldap-utils	Package providing LDAP client CLI tools (e.g., ldapsearch, ldapadd)
+sssd-ldap	SSSD provider package enabling LDAP directory integration
+libnss-sss	NSS module allowing Linux lookup tools to query SSSD for users and groups
+SSSD (System Security Services Daemon)	Middleware layer connecting Linux account lookup to external directories like LDAP
+NSS (Name Service Switch)	System facility routing getent, id, and services to identity sources (local files, SSSD)
+LDIF	Plain-text format used to add or modify LDAP directory entries
+/etc/sssd/sssd.conf	Main SSSD configuration file (must have 600 permissions, root-owned)
+/etc/nsswitch.conf	Configuration file defining the lookup order for system databases like passwd and group
+sudo debconf-set-selections	Preseeds answers for non-interactive Debian/Ubuntu package configuration
+DEBIAN_FRONTEND=noninteractive	Environment variable suppressing interactive prompts during apt-get install
+NEEDRESTART_MODE=a	Environment variable auto-restarting services without blocking the terminal during apt-get
+-o Dpkg::Use-Pty=0	apt-get option disabling pseudo-terminal allocation for non-interactive dpkg output
+-o Acquire::Retries=[n]	apt-get update option retrying failed repository downloads [n] times
+command -v [cmd]	Verifies whether an executable or command exists in PATH
+systemctl is-active [service]	Checks if a systemd service is currently running
+systemctl --no-pager list-unit-files [service]	Checks a systemd unit's enablement status without paging output
+POSIX user LDAP attributes	uidNumber, gidNumber, homeDirectory, loginShell
+POSIX group LDAP attributes	gidNumber, memberUid
+ldapadd -x -D [bind-dn] -w [password] -f [file]	Adds LDAP entries from an LDIF file using simple authentication
+ldapsearch -x -LLL -H [uri] -b [base-dn] [filter] [attrs]	Queries LDAP entries directly from the directory server
+ldapadd / ldapsearch: -x	Uses simple authentication instead of SASL
+ldapsearch: -LLL	Prints LDAP query results in clean LDIF format without comments or version headers
+ldapadd: -D [dn]	Specifies the Bind DN (e.g., admin account) for authentication
+ldapadd: -w [password]	Provides the Bind DN password inline on the command line
+ldapadd: -f [file]	Specifies the input LDIF file path
+ldapsearch: -H [uri]	Specifies the LDAP server URI (e.g., ldap://127.0.0.1/)
+ldapsearch: -b [base-dn]	Specifies the starting directory suffix (search base) for LDAP queries
+[sssd] services = nss	Enables identity lookup (users/groups) in SSSD
+[sssd] config_file_version = 2	Declares the SSSD configuration schema version
+[sssd] domains = [domain]	Lists active identity domain sections to load in SSSD
+id_provider = ldap	Tells SSSD to retrieve user and group identities from LDAP
+auth_provider = none	Disables authentication handling in the SSSD domain (identity lookup only)
+ldap_uri = [uri]	Sets the LDAP server address for SSSD connections
+ldap_search_base = [base-dn]	Sets the directory root DN where SSSD searches for entries
+cache_credentials = false	Disables offline password caching in SSSD
+enumerate = true	Forces SSSD to cache and list all directory users/groups (e.g., for getent)
+ldap_id_use_start_tls = false	Disables StartTLS encryption for LDAP identity queries
+ldap_tls_reqcert = never	Skips TLS certificate verification for LDAP connections
+sudo chmod 600 /etc/sssd/sssd.conf	Restricts SSSD config file to root read/write only (required by SSSD)
+sudo systemctl restart sssd	Applies changes to /etc/sssd/sssd.conf or /etc/nsswitch.conf
+grep -E '^(passwd|group):' /etc/nsswitch.conf	Displays the current lookup order for users and groups
+files sss (in /etc/nsswitch.conf)	Checks local /etc/passwd and /etc/group first, then falls back to SSSD
+sudo sed -i -E '/^(passwd|group):/ { /(^|[[:space:]])sss([[:space:]]|$)/! s/$/ sss/ }' /etc/nsswitch.conf	Appends sss to passwd and group lines in NSS config only if not already present
+getent passwd [user]	Resolves a user account through NSS (proves OS-level lookup works)
+getent group [group]	Resolves a group entry through NSS
+id [user]	Displays a user's UID, primary GID, and supplementary group memberships via NSS
+Two-layer LDAP verification workflow	1) Prove directory has data with ldapsearch; 2) Prove OS resolves it via SSSD with getent/id
