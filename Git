@@ -17,3 +17,28 @@ HEAD -> [branch] | The pointer in git log indicating the currently checked-out c
 git rm --cached [file] | Unstage a file without deleting it from the working directory
 
     %%% Git Config Management %%%
+cd [dir] | Change current working directory to [dir]
+mkdir [dir] | Create a new directory named [dir]
+git init | Initialize current directory as a new Git repository
+.git directory | Hidden folder storing repository metadata and version history
+Git system configuration level | Settings applied to all users and repositories on the system
+Git global configuration level | Personal user settings applied to all repositories for the current user
+Git local configuration level | Repository-specific settings that override global and system levels
+git config --list | Display all configured Git variables and their values
+git config [key] | Display the active value for a specific Git configuration key
+git config --global user.name "[name]" | Set global Git author name for commits
+git config --global user.email "[email]" | Set global Git author email for commits
+git config --global [key] | View the globally configured value for [key]
+--global flag (in git config) | Apply or query configuration across all repositories for the current user
+git config --global color.ui auto | Enable automatic colored Git output in terminal, plain text when redirected
+git config --global core.editor [editor] | Set default global text editor for Git commit messages
+nano | Beginner-friendly command-line text editor (save/exit: Ctrl+X, Y, Enter)
+CRLF (Carriage Return + Line Feed) | Line-ending convention used by Windows systems
+LF (Line Feed) | Line-ending convention used by Unix-based systems (Linux, macOS)
+git config --global core.autocrlf input | Convert CRLF to LF on commit, leave unchanged on checkout (Linux/macOS setting)
+git config --global alias.[alias] "[command]" | Create a global Git command shortcut [alias] for [command]
+git config --global alias.st status | Create global shortcut git st for git status
+git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit" | Create global shortcut git lg for a colored, graphed, abbreviated commit log
+git config user.name "[name]" (no --global) | Set local, repository-only Git author name overriding global setting
+
+    %%% Working with Files and Staging Area %%%
