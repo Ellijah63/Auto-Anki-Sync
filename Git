@@ -42,3 +42,26 @@ git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Crese
 git config user.name "[name]" (no --global) | Set local, repository-only Git author name overriding global setting
 
     %%% Working with Files and Staging Area %%%
+mkdir [dir]	Create a new directory named [dir]
+cd [dir]	Change the current working directory to [dir]
+git init	Initialize a new Git repository in the current directory
+echo "[text]" > [file]	Create or overwrite [file] with [text]
+Staging area	Preparation zone where changes are curated before being recorded in the next commit
+git add [file]	Start tracking [file] or stage its changes for the next commit
+git status	Show the state of the working directory and staging area
+"Changes to be committed" (git status)	Section listing staged files and changes ready for the next commit
+"Untracked files" (git status)	Section listing new files not yet tracked by Git or matched by .gitignore
+"Changes not staged for commit" (git status)	Section listing modified tracked files not yet added to the staging area
+git rm --cached [file]    Unstage a newly added [file] (suggested by git status before the initial commit)
+git rm --cached [file] (committed)    Untracks [file] after next commit; keeps local copy
+git rm --cached [file] (uncommitted)	Unstages new [file] back to untracked
+.gitignore	Special file specifying files, directories, or patterns for Git to exclude from tracking
+*.[ext] (in .gitignore)	Pattern-matching rule to ignore all files with a specific extension (e.g., *.log)
+git commit -m "[message]"	Commit all staged changes to the repository history with a descriptive [message]
+git diff	View unstaged line-by-line changes between the working directory and the staging area
+git diff --staged	View line-by-line changes that are staged and ready for the next commit
+- prefix (in git diff)	Indicates a line that was removed from the file
++ prefix (in git diff)	Indicates a line that was added to the file
+q (in git diff)	Exit the git diff viewer
+git restore --staged [file]    Unstages [file] changes; keeps it tracked and on disk
+Selective commits	Workflow benefit of the staging area: creating smaller, focused commits by choosing specific changes
