@@ -65,3 +65,5 @@ git diff --staged	View line-by-line changes that are staged and ready for the ne
 q (in git diff)	Exit the git diff viewer
 git restore --staged [file]    Unstages [file] changes; keeps it tracked and on disk
 Selective commits	Workflow benefit of the staging area: creating smaller, focused commits by choosing specific changes
+
+    %%% Git Branch Basic Operations %%%
